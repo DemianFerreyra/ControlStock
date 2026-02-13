@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ControlStock.Datos
+{
+    public class Producto
+    {
+        public int Id { get; set; }
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
+        public bool EsDigital { get; set; }
+        public string RutaArchivo { get; set; }
+        public string RutaImagen { get; set; }
+        public decimal Precio { get; set; }
+        public decimal Multiplicador { get; set; }
+        public List<string> Tags { get; set; }
+        public Dictionary<int, decimal> Dependencias { get; set; }
+
+
+        public Producto()
+        {
+            Id = 0;
+            Nombre = "";
+            Descripcion = "";
+            EsDigital = false;
+            RutaArchivo = "";
+            RutaImagen = "";
+            Precio = 0m;
+            Multiplicador = 2m;
+            Tags = new List<string>();
+            Dependencias = new Dictionary<int, decimal>();
+        }
+        public decimal ObtenerGasto()
+        {
+            decimal gasto = 0m;
+            if(Dependencias != null)
+            {
+                foreach (KeyValuePair<int, decimal> dep in Dependencias)
+                {
+                    Dependencia dependencia = BaseDatos.Get().Dependencias.FirstOrDefault(d => d.Id == dep.Key);
+                    gasto += dependencia.Precio * dep.Value;
+                }
+            }
+            return gasto;
+        }
+    }
+}
