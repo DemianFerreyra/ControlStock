@@ -26,7 +26,7 @@ namespace ControlStock
             }
             catch (Exception ex)
             {
-                if(ex.Message.StartsWith("El archivo"))
+                if(ex.Message.StartsWith("El archivo") || ex.Message.StartsWith("El directorio"))
                 {
                     DialogResult resultado = MessageBox.Show(ex.Message + Environment.NewLine + "Desea crearlos?", "Error de ruta", MessageBoxButtons.YesNo);
                     if (resultado == DialogResult.Yes)
@@ -133,10 +133,12 @@ namespace ControlStock
                 {
                     int cantidad = Int32.Parse(fila.Cells["Cantidad"].Value.ToString());
                     Producto prod = (Producto)fila.Tag;
+                    pedido.Productos.Add(prod.Id, cantidad);
                     pedido.Precio += prod.Precio * cantidad;
                 }
             }
             pedido.Observaciones = txtObservaciones.Text;
+            BaseDatos.Get().GuardarPedido(pedido, BaseDatos.Get().RutaBase);
 
 
             pedido = new Pedido();

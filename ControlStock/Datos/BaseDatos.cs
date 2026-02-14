@@ -55,6 +55,10 @@ namespace ControlStock.Datos
                 {
                     File.WriteAllText(Path.Combine(ruta, "Tags.json"), "");
                 }
+                if (!Directory.Exists(Path.Combine(ruta, "Pedidos")))
+                {
+                    Directory.CreateDirectory(Path.Combine(ruta, "Pedidos"));
+                }
             }
             else
             {
@@ -97,6 +101,26 @@ namespace ControlStock.Datos
             }
             else throw new Exception(error);
         }
+        public void GuardarPedido(Pedido pedido, string ruta)
+        {
+            string error = ExistenRutas(ruta);
+            if (string.IsNullOrWhiteSpace(error))
+            {
+                ruta = Path.Combine(ruta, "Pedidos");
+                List<Pedido> pedidosFecha = new List<Pedido>();
+
+                string archivo = Path.Combine(ruta, $"{DateTime.Now.ToString("yyMMdd")}.json");
+                if (File.Exists(archivo))
+                {
+                    string contenido = File.ReadAllText(archivo);
+                    pedidosFecha = JsonConvert.DeserializeObject<List<Pedido>>(contenido);
+                }
+                pedidosFecha.Add(pedido);
+                string jsonPedido = JsonConvert.SerializeObject(pedidosFecha);
+                File.WriteAllText(archivo, jsonPedido);
+            }
+            else throw new Exception(error);
+        }
         public void LeerJson(string ruta)
         {
             string error = ExistenRutas(ruta);
@@ -129,12 +153,14 @@ namespace ControlStock.Datos
                 if (!File.Exists(Path.Combine(ruta, "Productos.json")))
                     error = $"El archivo de productos [{ruta + "\\Productos.json"}] no existe o no se tiene acceso.";
 
-
                 if (!File.Exists(ruta + "\\Dependencias.json"))
                     error = $"El archivo de dependencias [{ruta + "\\Dependencias.json"}] no existe o no se tiene acceso.";
 
                 if (!File.Exists(ruta + "\\Tags.json"))
                     error = $"El archivo de tags [{ruta + "\\Tags.json"}] no existe o no se tiene acceso.";
+
+                if (!Directory.Exists(ruta + "\\Pedidos"))
+                    error = $"El directorio [{ruta + "\\Pedidos"}] no existe o no se tiene acceso.";
             }
             else
             {
