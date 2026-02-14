@@ -23,7 +23,14 @@ namespace ControlStock.Datos
 
         public BaseDatos() {
             RutaBase = ConfigurationManager.AppSettings["RutaBase"];
-            LeerJson(RutaBase);
+            try
+            {
+                LeerJson(RutaBase);
+            }
+            catch 
+            {
+
+            }
         }
         public static BaseDatos Get() {
             if (_baseDatos == null) _baseDatos = new BaseDatos(); 
@@ -31,6 +38,32 @@ namespace ControlStock.Datos
         }
 
         #region Metodos Publicos
+        public void CrearRutas(string ruta, out string error)
+        {
+            error = "";
+            if (Directory.Exists(ruta))
+            {
+                if (!File.Exists(Path.Combine(ruta, "Productos.json")))
+                {
+                    File.WriteAllText(Path.Combine(ruta, "Productos.json"), "");
+                }
+                if (!File.Exists(Path.Combine(ruta, "Dependencias.json")))
+                {
+                    File.WriteAllText(Path.Combine(ruta, "Dependencias.json"), "");
+                }
+                if (!File.Exists(Path.Combine(ruta, "Tags.json")))
+                {
+                    File.WriteAllText(Path.Combine(ruta, "Tags.json"), "");
+                }
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(ruta))
+                    error = $"La ruta de base de datos no fue configurada. Por favor, agreguela al archivo llamado 'App.Config'.";
+                else
+                    error = $"La ruta de base de datos [{ruta}] no existe o no se tiene acceso.";
+            }
+        }
         public void GuardarProductos(string ruta)
         {
             string error = ExistenRutas(ruta);
@@ -53,9 +86,18 @@ namespace ControlStock.Datos
             }
             else throw new Exception(error);
         }
-        #endregion
-        #region Metodos Privados
-        private void LeerJson(string ruta)
+        public void GuardarTags(string ruta)
+        {
+            string error = ExistenRutas(ruta);
+            if (string.IsNullOrWhiteSpace(error))
+            {
+                string jsonTags = JsonConvert.SerializeObject(Tags);
+                string archivo = Path.Combine(ruta, "Tags.json");
+                File.WriteAllText(archivo, jsonTags);
+            }
+            else throw new Exception(error);
+        }
+        public void LeerJson(string ruta)
         {
             string error = ExistenRutas(ruta);
             if (string.IsNullOrWhiteSpace(error))
@@ -69,10 +111,16 @@ namespace ControlStock.Datos
                 string jsonDependencias = File.ReadAllText(archivoDependencias);
                 Dependencias = JsonConvert.DeserializeObject<List<Dependencia>>(jsonDependencias);
                 if (Dependencias == null) Dependencias = new List<Dependencia>();
+
+                string archivoTags = Path.Combine(ruta, "Tags.json");
+                string jsonTags = File.ReadAllText(archivoTags);
+                Tags = JsonConvert.DeserializeObject<List<string>>(jsonTags);
+                if (Tags == null) Tags = new List<string>();
             }
             else throw new Exception(error);
         }
-
+        #endregion
+        #region Metodos Privados
         private string ExistenRutas(string ruta)
         {
             string error = "";
@@ -84,6 +132,9 @@ namespace ControlStock.Datos
 
                 if (!File.Exists(ruta + "\\Dependencias.json"))
                     error = $"El archivo de dependencias [{ruta + "\\Dependencias.json"}] no existe o no se tiene acceso.";
+
+                if (!File.Exists(ruta + "\\Tags.json"))
+                    error = $"El archivo de tags [{ruta + "\\Tags.json"}] no existe o no se tiene acceso.";
             }
             else
             {

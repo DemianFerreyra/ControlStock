@@ -19,6 +19,33 @@ namespace ControlStock
         public Form1()
         {
             InitializeComponent();
+
+            try
+            {
+                BaseDatos.Get().LeerJson(BaseDatos.Get().RutaBase);
+            }
+            catch (Exception ex)
+            {
+                if(ex.Message.StartsWith("El archivo"))
+                {
+                    DialogResult resultado = MessageBox.Show(ex.Message + Environment.NewLine + "Desea crearlos?", "Error de ruta", MessageBoxButtons.YesNo);
+                    if (resultado == DialogResult.Yes)
+                    {
+                        BaseDatos.Get().CrearRutas(BaseDatos.Get().RutaBase, out string error);
+                        if(string.IsNullOrWhiteSpace(error))
+                            BaseDatos.Get().LeerJson(BaseDatos.Get().RutaBase);
+                        else
+                            this.Close();
+                    }
+                    else this.Close();
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message);
+                    this.Close();
+                }
+            }
+
             CargarListaProductos();
         }
 
@@ -100,6 +127,12 @@ namespace ControlStock
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             CargarListaProductos(((TextBox)sender).Text);
+        }
+
+        private void tagsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmTagsABM frmTags = new frmTagsABM();
+            frmTags.ShowDialog();
         }
     }
 }

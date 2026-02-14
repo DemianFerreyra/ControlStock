@@ -16,7 +16,6 @@ namespace ControlStock
     public partial class ProductosABM : Form
     {
         Producto Producto { get; set; }
-        Dictionary<int, string> tags {  get; set; }
 
         public ProductosABM(Producto producto = null)
         {
@@ -33,12 +32,11 @@ namespace ControlStock
             txtMultiplicador.KeyPress += SoloNumeros_KeyPress;
 
 
-            tags = new Dictionary<int, string>();
-            if(tags.Count > 0)
+            foreach (string tag in BaseDatos.Get().Tags)
             {
-                chkListTags.DataSource = new BindingSource(tags, null);
-                chkListTags.DisplayMember = "Value";
-                chkListTags.ValueMember = "Key";
+                int index = chkListTags.Items.Add(tag);
+
+                if (Producto.Tags.Contains(tag)) chkListTags.SetItemChecked(index, true);
             }
             
 
@@ -70,8 +68,8 @@ namespace ControlStock
 
 
             decimal gasto = Producto.ObtenerGasto();
-            lblGasto.Text = $"Gasto: {gasto}$";
-            lblPrecioRecomendado.Text = $"Precio recomendado: {gasto * Producto.Multiplicador}$";
+            lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
+            lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
         }
 
         private void btnImagen_Click(object sender, EventArgs e)
@@ -98,6 +96,7 @@ namespace ControlStock
             Producto.EsDigital = chkEsDigital.Checked;
             Producto.Precio = decimal.Parse(txtPrecio.Text);
             Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
+            Producto.Tags = chkListTags.CheckedItems.Cast<string>().ToList();
 
             foreach (DataGridViewRow fila in dgvDependencias.Rows)
             {
@@ -224,8 +223,8 @@ namespace ControlStock
             }
 
             decimal gasto = Producto.ObtenerGasto();
-            lblGasto.Text = $"Gasto: {gasto}$";
-            lblPrecioRecomendado.Text = $"Precio recomendado: {gasto * Producto.Multiplicador}$";
+            lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
+            lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
         }
 
         private void dgvDependencias_CurrentCellDirtyStateChanged(object sender, EventArgs e)
@@ -242,8 +241,8 @@ namespace ControlStock
             {
                 Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
                 decimal gasto = Producto.ObtenerGasto();
-                lblGasto.Text = $"Gasto: {gasto}$";
-                lblPrecioRecomendado.Text = $"Precio recomendado: {gasto * Producto.Multiplicador}$";
+                lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
+                lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
             }
         }
     }
