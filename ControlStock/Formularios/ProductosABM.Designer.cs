@@ -55,6 +55,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.cmbUnidad = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.txtCodigo = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependencias)).BeginInit();
@@ -115,7 +117,7 @@
             this.txtDescripcion.Location = new System.Drawing.Point(382, 114);
             this.txtDescripcion.Multiline = true;
             this.txtDescripcion.Name = "txtDescripcion";
-            this.txtDescripcion.Size = new System.Drawing.Size(239, 126);
+            this.txtDescripcion.Size = new System.Drawing.Size(239, 96);
             this.txtDescripcion.TabIndex = 4;
             // 
             // lblDescripcion
@@ -339,11 +341,33 @@
             this.label4.TabIndex = 20;
             this.label4.Text = "Unidad:";
             // 
+            // txtCodigo
+            // 
+            this.txtCodigo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtCodigo.Location = new System.Drawing.Point(483, 220);
+            this.txtCodigo.Name = "txtCodigo";
+            this.txtCodigo.Size = new System.Drawing.Size(96, 20);
+            this.txtCodigo.TabIndex = 23;
+            this.txtCodigo.Text = "0";
+            // 
+            // label5
+            // 
+            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(380, 221);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(97, 16);
+            this.label5.TabIndex = 22;
+            this.label5.Text = "Codigo interno:";
+            // 
             // ProductosABM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(630, 520);
+            this.Controls.Add(this.txtCodigo);
+            this.Controls.Add(this.label5);
             this.Controls.Add(this.cmbUnidad);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.txtMultiplicador);
@@ -405,5 +429,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cmbUnidad;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox txtCodigo;
+        private System.Windows.Forms.Label label5;
     }
 }

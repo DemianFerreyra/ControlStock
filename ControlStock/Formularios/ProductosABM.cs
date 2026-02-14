@@ -30,6 +30,7 @@ namespace ControlStock
 
             txtPrecio.KeyPress += SoloNumeros_KeyPress;
             txtMultiplicador.KeyPress += SoloNumeros_KeyPress;
+            txtCodigo.KeyPress += SoloNumeros_KeyPress;
 
 
             foreach (string tag in BaseDatos.Get().Tags)
@@ -64,10 +65,12 @@ namespace ControlStock
             }
             txtPrecio.Text = Producto.Precio.ToString();
             txtMultiplicador.Text = Producto.Multiplicador.ToString();
+            txtCodigo.Text = Producto.CodigoInterno.ToString();
             chkEsDigital.Checked = Producto.EsDigital;
 
 
             decimal gasto = Producto.ObtenerGasto();
+            if(Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
             lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
             lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
         }
@@ -96,6 +99,9 @@ namespace ControlStock
             Producto.EsDigital = chkEsDigital.Checked;
             Producto.Precio = decimal.Parse(txtPrecio.Text);
             Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
+            Producto.Precio = Decimal.Parse(txtPrecio.Text);
+            Producto.Multiplicador = Decimal.Parse(txtMultiplicador.Text);
+            Producto.CodigoInterno = Int32.Parse(txtCodigo.Text);
             Producto.Tags = chkListTags.CheckedItems.Cast<string>().ToList();
 
             foreach (DataGridViewRow fila in dgvDependencias.Rows)
@@ -223,6 +229,7 @@ namespace ControlStock
             }
 
             decimal gasto = Producto.ObtenerGasto();
+            if (Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
             lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
             lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
         }
@@ -241,6 +248,7 @@ namespace ControlStock
             {
                 Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
                 decimal gasto = Producto.ObtenerGasto();
+                if (Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
                 lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
                 lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
             }

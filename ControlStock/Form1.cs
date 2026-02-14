@@ -45,10 +45,10 @@ namespace ControlStock
                     this.Close();
                 }
             }
-
+            pedido = new Pedido();
             CargarListaProductos();
         }
-
+        public Pedido pedido { get; set; }
 
         #region Metodos Publicos
         public void CargarListaProductos(string filtro = "")
@@ -56,7 +56,7 @@ namespace ControlStock
             flowLayoutPanel1.Controls.Clear();
 
             List<Producto> productos = BaseDatos.Get().Productos;
-            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p => p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) || p.Tags.Any(t => t.ToLower() == txtFiltro.Text.ToLower())).ToList();
+            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p => p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) || p.Tags.Any(t => t.ToLower() == txtFiltro.Text.ToLower()) || p.CodigoInterno.ToString().Contains(txtFiltro.Text)).ToList();
 
             foreach (Producto producto in productos)
             {
@@ -79,6 +79,7 @@ namespace ControlStock
                 {
                     int cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value);
                     row.Cells["Cantidad"].Value = cantidad + 1;
+                    CalcularPrecio();
                     return;
                 }
             }
@@ -90,6 +91,21 @@ namespace ControlStock
                 "Eliminar"
             );
             dgvPedido.Rows[index].Tag = producto;
+            CalcularPrecio();
+        }
+        private void CalcularPrecio()
+        {
+            pedido.Precio = 0;
+            foreach (DataGridViewRow fila in dgvPedido.Rows)
+            {
+                if(fila.Tag != null)
+                {
+                    int cantidad = Int32.Parse(fila.Cells["Cantidad"].Value.ToString());
+                    Producto prod = (Producto)fila.Tag;
+                    pedido.Precio += prod.Precio * cantidad;
+                }              
+            }
+            lblPrecio.Text = $"Precio: {pedido.Precio.ToString("N2")}";
         }
         #endregion
         #region Metodos formulario
@@ -98,9 +114,9 @@ namespace ControlStock
             if (e.RowIndex >= 0 && dgvPedido.Columns[e.ColumnIndex].Name == "Quitar")
             {
                 dgvPedido.Rows.RemoveAt(e.RowIndex);
+                CalcularPrecio();
             }
         }
-
         private void productosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ProductosABM frmProductoABM = new ProductosABM();
@@ -109,30 +125,39 @@ namespace ControlStock
                 CargarListaProductos();
             }
         }
-
         private void btnFinalizarPedido_Click(object sender, EventArgs e)
         {
+            foreach(DataGridViewRow fila in dgvPedido.Rows)
+            {
+                if (fila.Tag != null)
+                {
+                    int cantidad = Int32.Parse(fila.Cells["Cantidad"].Value.ToString());
+                    Producto prod = (Producto)fila.Tag;
+                    pedido.Precio += prod.Precio * cantidad;
+                }
+            }
+            pedido.Observaciones = txtObservaciones.Text;
+
+
+            pedido = new Pedido();
             lblPrecio.Text = "Precio:";
             txtObservaciones.Clear();
             dgvPedido.Rows.Clear();
         }
-        #endregion
-
         private void dependenciasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmListaDependencias frmListaDependencias = new frmListaDependencias();
             frmListaDependencias.ShowDialog();
         }
-
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             CargarListaProductos(((TextBox)sender).Text);
         }
-
         private void tagsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmTagsABM frmTags = new frmTagsABM();
             frmTags.ShowDialog();
         }
+        #endregion
     }
 }

@@ -18,6 +18,7 @@ namespace ControlStock.Datos
         public Unidad Unidad { get; set; }
         public decimal Precio { get; set; }
         public decimal Multiplicador { get; set; }
+        public int CodigoInterno { get; set; }
         public List<string> Tags { get; set; }
         public Dictionary<int, decimal> Dependencias { get; set; }
 
