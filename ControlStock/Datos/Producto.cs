@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -14,6 +15,7 @@ namespace ControlStock.Datos
         public bool EsDigital { get; set; }
         public string RutaArchivo { get; set; }
         public string RutaImagen { get; set; }
+        public Unidad Unidad { get; set; }
         public decimal Precio { get; set; }
         public decimal Multiplicador { get; set; }
         public List<string> Tags { get; set; }
@@ -28,6 +30,7 @@ namespace ControlStock.Datos
             EsDigital = false;
             RutaArchivo = "";
             RutaImagen = "";
+            Unidad = Unidad.Unidad;
             Precio = 0m;
             Multiplicador = 2m;
             Tags = new List<string>();
@@ -41,7 +44,7 @@ namespace ControlStock.Datos
                 foreach (KeyValuePair<int, decimal> dep in Dependencias)
                 {
                     Dependencia dependencia = BaseDatos.Get().Dependencias.FirstOrDefault(d => d.Id == dep.Key);
-                    gasto += dependencia.Precio * dep.Value;
+                    gasto += Unidades.CalcularGastoPorUnidad(Unidad, dependencia.Unidad, dependencia.Precio, dep.Value);
                 }
             }
             return gasto;

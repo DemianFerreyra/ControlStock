@@ -24,7 +24,7 @@ namespace ControlStock
             else Dependencia = new Dependencia();
 
             txtPrecio.KeyPress += SoloNumeros_KeyPress;
-
+            cmbUnidad.DataSource = Enum.GetValues(typeof(Unidad));
 
             //Asignacion de valores 
             txtTitulo.Text = Dependencia.Nombre;
@@ -57,7 +57,7 @@ namespace ControlStock
             Dependencia.Nombre = txtTitulo.Text;
             Dependencia.Descripcion = txtDescripcion.Text;
             Dependencia.Precio = decimal.Parse(txtPrecio.Text);
-
+            Dependencia.Unidad = (Unidad)cmbUnidad.SelectedItem;
 
             List<Dependencia> dependencias = BaseDatos.Get().Dependencias;
             Dependencia dependenciaActual = dependencias.FirstOrDefault(p => p.Id == Dependencia.Id);
@@ -89,6 +89,11 @@ namespace ControlStock
             {
                 e.Handled = true;
             }
+        }
+
+        private void frmDependenciasABM_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

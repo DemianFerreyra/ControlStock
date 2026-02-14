@@ -24,11 +24,14 @@ namespace ControlStock
 
 
         #region Metodos Publicos
-        public void CargarListaProductos()
+        public void CargarListaProductos(string filtro = "")
         {
             flowLayoutPanel1.Controls.Clear();
 
-            foreach (Producto producto in BaseDatos.Get().Productos)
+            List<Producto> productos = BaseDatos.Get().Productos;
+            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p => p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) || p.Tags.Any(t => t.ToLower() == txtFiltro.Text.ToLower())).ToList();
+
+            foreach (Producto producto in productos)
             {
                 Cartas card = new Cartas(producto);
                 card.AgregarClick += (s, e) =>
@@ -92,6 +95,11 @@ namespace ControlStock
         {
             frmListaDependencias frmListaDependencias = new frmListaDependencias();
             frmListaDependencias.ShowDialog();
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            CargarListaProductos(((TextBox)sender).Text);
         }
     }
 }

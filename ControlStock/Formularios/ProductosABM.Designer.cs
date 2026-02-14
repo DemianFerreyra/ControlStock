@@ -53,6 +53,8 @@
             this.lblPrecioRecomendado = new System.Windows.Forms.Label();
             this.txtMultiplicador = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
+            this.cmbUnidad = new System.Windows.Forms.ComboBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependencias)).BeginInit();
@@ -160,7 +162,7 @@
             // btnGuardar
             // 
             this.btnGuardar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnGuardar.Location = new System.Drawing.Point(529, 470);
+            this.btnGuardar.Location = new System.Drawing.Point(529, 481);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(92, 28);
             this.btnGuardar.TabIndex = 8;
@@ -180,6 +182,8 @@
             // 
             // chkListTags
             // 
+            this.chkListTags.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.chkListTags.FormattingEnabled = true;
             this.chkListTags.Location = new System.Drawing.Point(14, 325);
             this.chkListTags.Name = "chkListTags";
@@ -199,7 +203,8 @@
             // 
             // dgvDependencias
             // 
-            this.dgvDependencias.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvDependencias.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvDependencias.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDependencias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Seleccionado,
@@ -244,8 +249,8 @@
             // 
             // txtPrecio
             // 
-            this.txtPrecio.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPrecio.Location = new System.Drawing.Point(279, 456);
+            this.txtPrecio.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtPrecio.Location = new System.Drawing.Point(279, 471);
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(96, 20);
             this.txtPrecio.TabIndex = 15;
@@ -253,10 +258,10 @@
             // 
             // label2
             // 
-            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(224, 457);
+            this.label2.Location = new System.Drawing.Point(224, 472);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(49, 16);
             this.label2.TabIndex = 14;
@@ -264,9 +269,10 @@
             // 
             // lblGasto
             // 
+            this.lblGasto.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblGasto.AutoSize = true;
             this.lblGasto.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGasto.Location = new System.Drawing.Point(15, 456);
+            this.lblGasto.Location = new System.Drawing.Point(15, 471);
             this.lblGasto.Name = "lblGasto";
             this.lblGasto.Size = new System.Drawing.Size(63, 16);
             this.lblGasto.TabIndex = 16;
@@ -274,9 +280,10 @@
             // 
             // lblPrecioRecomendado
             // 
+            this.lblPrecioRecomendado.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblPrecioRecomendado.AutoSize = true;
             this.lblPrecioRecomendado.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrecioRecomendado.Location = new System.Drawing.Point(16, 476);
+            this.lblPrecioRecomendado.Location = new System.Drawing.Point(16, 493);
             this.lblPrecioRecomendado.Name = "lblPrecioRecomendado";
             this.lblPrecioRecomendado.Size = new System.Drawing.Size(157, 16);
             this.lblPrecioRecomendado.TabIndex = 17;
@@ -284,8 +291,8 @@
             // 
             // txtMultiplicador
             // 
-            this.txtMultiplicador.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtMultiplicador.Location = new System.Drawing.Point(309, 478);
+            this.txtMultiplicador.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtMultiplicador.Location = new System.Drawing.Point(309, 493);
             this.txtMultiplicador.Name = "txtMultiplicador";
             this.txtMultiplicador.Size = new System.Drawing.Size(66, 20);
             this.txtMultiplicador.TabIndex = 19;
@@ -293,20 +300,52 @@
             // 
             // label3
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(224, 479);
+            this.label3.Location = new System.Drawing.Point(224, 494);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(86, 16);
             this.label3.TabIndex = 18;
             this.label3.Text = "Multiplicador:";
             // 
+            // cmbUnidad
+            // 
+            this.cmbUnidad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmbUnidad.FormattingEnabled = true;
+            this.cmbUnidad.Items.AddRange(new object[] {
+            "Unidad",
+            "Tonelada",
+            "Kilogramo",
+            "Gramo",
+            "Miligramo",
+            "Litro",
+            "Mililitro",
+            "Porcentaje"});
+            this.cmbUnidad.Location = new System.Drawing.Point(386, 470);
+            this.cmbUnidad.Name = "cmbUnidad";
+            this.cmbUnidad.Size = new System.Drawing.Size(133, 21);
+            this.cmbUnidad.TabIndex = 21;
+            this.cmbUnidad.SelectedIndexChanged += new System.EventHandler(this.cmbUnidad_SelectedIndexChanged);
+            // 
+            // label4
+            // 
+            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(387, 453);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(54, 16);
+            this.label4.TabIndex = 20;
+            this.label4.Text = "Unidad:";
+            // 
             // ProductosABM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(630, 509);
+            this.ClientSize = new System.Drawing.Size(630, 520);
+            this.Controls.Add(this.cmbUnidad);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.txtMultiplicador);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.lblPrecioRecomendado);
@@ -364,5 +403,7 @@
         private System.Windows.Forms.Label lblPrecioRecomendado;
         private System.Windows.Forms.TextBox txtMultiplicador;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.ComboBox cmbUnidad;
+        private System.Windows.Forms.Label label4;
     }
 }

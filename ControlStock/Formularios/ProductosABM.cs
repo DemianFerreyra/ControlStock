@@ -21,12 +21,16 @@ namespace ControlStock
         public ProductosABM(Producto producto = null)
         {
             InitializeComponent();
-            if(producto != null) Producto = producto;
+            cmbUnidad.DataSource = Enum.GetValues(typeof(Unidad));
+            if (producto != null)
+            {
+                Producto = producto;
+                cmbUnidad.SelectedItem = Producto.Unidad;
+            }
             else Producto = new Producto();
 
             txtPrecio.KeyPress += SoloNumeros_KeyPress;
             txtMultiplicador.KeyPress += SoloNumeros_KeyPress;
-
 
 
             tags = new Dictionary<int, string>();
@@ -93,6 +97,7 @@ namespace ControlStock
             Producto.RutaArchivo = txtRutaArchivo.Text;
             Producto.EsDigital = chkEsDigital.Checked;
             Producto.Precio = decimal.Parse(txtPrecio.Text);
+            Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
 
             foreach (DataGridViewRow fila in dgvDependencias.Rows)
             {
@@ -112,7 +117,8 @@ namespace ControlStock
                     if (fila.Cells["Cantidad"].Value != null)
                         decimal.TryParse(fila.Cells["Cantidad"].Value.ToString(), out cantidad);
 
-                    Producto.Dependencias.Add((int)fila.Tag, cantidad);
+                    if(!Producto.Dependencias.ContainsKey((int)fila.Tag))
+                        Producto.Dependencias.Add((int)fila.Tag, cantidad);
                 }
             }
 
@@ -210,7 +216,10 @@ namespace ControlStock
             {
                 if (Producto.Dependencias.ContainsKey((int)dgvDependencias.Rows[e.RowIndex].Tag))
                 {
-                    Producto.Dependencias[(int)dgvDependencias.Rows[e.RowIndex].Tag] = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value.ToString());
+                    if(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value == null)
+                        Producto.Dependencias[(int)dgvDependencias.Rows[e.RowIndex].Tag] = 0m;
+                    else
+                        Producto.Dependencias[(int)dgvDependencias.Rows[e.RowIndex].Tag] = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString());
                 }
             }
 
@@ -224,6 +233,17 @@ namespace ControlStock
             if (dgvDependencias.IsCurrentCellDirty)
             {
                 dgvDependencias.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        private void cmbUnidad_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(Producto != null)
+            {
+                Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
+                decimal gasto = Producto.ObtenerGasto();
+                lblGasto.Text = $"Gasto: {gasto}$";
+                lblPrecioRecomendado.Text = $"Precio recomendado: {gasto * Producto.Multiplicador}$";
             }
         }
     }

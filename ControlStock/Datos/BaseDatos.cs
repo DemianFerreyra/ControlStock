@@ -63,10 +63,12 @@ namespace ControlStock.Datos
                 string archivo = Path.Combine(ruta, "Productos.json");
                 string json = File.ReadAllText(archivo);
                 Productos = JsonConvert.DeserializeObject<List<Producto>>(json);
+                if (Productos == null) Productos = new List<Producto>();
 
                 string archivoDependencias = Path.Combine(ruta, "Dependencias.json");
                 string jsonDependencias = File.ReadAllText(archivoDependencias);
                 Dependencias = JsonConvert.DeserializeObject<List<Dependencia>>(jsonDependencias);
+                if (Dependencias == null) Dependencias = new List<Dependencia>();
             }
             else throw new Exception(error);
         }

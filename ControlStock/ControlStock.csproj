@@ -86,6 +86,7 @@
     </Compile>
     <Compile Include="Datos\Dependencia.cs" />
     <Compile Include="Datos\Producto.cs" />
+    <Compile Include="Datos\Unidades.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
