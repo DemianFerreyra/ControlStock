@@ -7,6 +7,12 @@ using System.Threading.Tasks;
 
 namespace ControlStock.Datos
 {
+    public class DependenciaUso
+    {
+        public int Id { get ; set; }
+        public decimal Gasto { get; set; }
+        public Unidad Unidad { get; set; }
+    }
     public class Producto
     {
         public int Id { get; set; }
@@ -20,7 +26,7 @@ namespace ControlStock.Datos
         public decimal Multiplicador { get; set; }
         public int CodigoInterno { get; set; }
         public List<string> Tags { get; set; }
-        public Dictionary<int, decimal> Dependencias { get; set; }
+        public List<DependenciaUso> Dependencias { get; set; }
 
 
         public Producto()
@@ -35,17 +41,17 @@ namespace ControlStock.Datos
             Precio = 0m;
             Multiplicador = 2m;
             Tags = new List<string>();
-            Dependencias = new Dictionary<int, decimal>();
+            Dependencias = new List<DependenciaUso>();
         }
         public decimal ObtenerGasto()
         {
             decimal gasto = 0m;
             if(Dependencias != null)
-            {
-                foreach (KeyValuePair<int, decimal> dep in Dependencias)
+            { 
+                foreach (DependenciaUso dep in Dependencias)
                 {
-                    Dependencia dependencia = BaseDatos.Get().Dependencias.FirstOrDefault(d => d.Id == dep.Key);
-                    gasto += Unidades.CalcularGastoPorUnidad(Unidad, dependencia.Unidad, dependencia.Precio, dep.Value);
+                    Dependencia dependencia = BaseDatos.Get().Dependencias.FirstOrDefault(d => d.Id == dep.Id);
+                    gasto += Unidades.CalcularGastoPorUnidad(dep.Unidad, dependencia.Unidad, dependencia.Precio, dep.Gasto);
                 }
             }
             return gasto;

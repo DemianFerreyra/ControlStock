@@ -43,9 +43,6 @@
             this.chkListTags = new System.Windows.Forms.CheckedListBox();
             this.lblDependencias = new System.Windows.Forms.Label();
             this.dgvDependencias = new System.Windows.Forms.DataGridView();
-            this.Seleccionado = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnRuta = new System.Windows.Forms.Button();
             this.txtPrecio = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -53,10 +50,12 @@
             this.lblPrecioRecomendado = new System.Windows.Forms.Label();
             this.txtMultiplicador = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.cmbUnidad = new System.Windows.Forms.ComboBox();
-            this.label4 = new System.Windows.Forms.Label();
             this.txtCodigo = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.Seleccionado = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UnidadDependencia = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependencias)).BeginInit();
@@ -211,6 +210,7 @@
             this.dgvDependencias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Seleccionado,
             this.Nombre,
+            this.UnidadDependencia,
             this.Cantidad});
             this.dgvDependencias.Location = new System.Drawing.Point(279, 280);
             this.dgvDependencias.Name = "dgvDependencias";
@@ -218,25 +218,8 @@
             this.dgvDependencias.TabIndex = 12;
             this.dgvDependencias.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDependencias_CellValueChanged);
             this.dgvDependencias.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDependencias_CurrentCellDirtyStateChanged);
+            this.dgvDependencias.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvDependencias_DataError);
             this.dgvDependencias.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvDependencias_EditingControlShowing);
-            // 
-            // Seleccionado
-            // 
-            this.Seleccionado.HeaderText = "";
-            this.Seleccionado.Name = "Seleccionado";
-            this.Seleccionado.Width = 50;
-            // 
-            // Nombre
-            // 
-            this.Nombre.HeaderText = "Nombre";
-            this.Nombre.Name = "Nombre";
-            this.Nombre.Width = 170;
-            // 
-            // Cantidad
-            // 
-            this.Cantidad.HeaderText = "Cantidad";
-            this.Cantidad.Name = "Cantidad";
-            this.Cantidad.Width = 70;
             // 
             // btnRuta
             // 
@@ -311,36 +294,6 @@
             this.label3.TabIndex = 18;
             this.label3.Text = "Multiplicador:";
             // 
-            // cmbUnidad
-            // 
-            this.cmbUnidad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.cmbUnidad.FormattingEnabled = true;
-            this.cmbUnidad.Items.AddRange(new object[] {
-            "Unidad",
-            "Tonelada",
-            "Kilogramo",
-            "Gramo",
-            "Miligramo",
-            "Litro",
-            "Mililitro",
-            "Porcentaje"});
-            this.cmbUnidad.Location = new System.Drawing.Point(386, 470);
-            this.cmbUnidad.Name = "cmbUnidad";
-            this.cmbUnidad.Size = new System.Drawing.Size(133, 21);
-            this.cmbUnidad.TabIndex = 21;
-            this.cmbUnidad.SelectedIndexChanged += new System.EventHandler(this.cmbUnidad_SelectedIndexChanged);
-            // 
-            // label4
-            // 
-            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(387, 453);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(54, 16);
-            this.label4.TabIndex = 20;
-            this.label4.Text = "Unidad:";
-            // 
             // txtCodigo
             // 
             this.txtCodigo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -361,6 +314,30 @@
             this.label5.TabIndex = 22;
             this.label5.Text = "Codigo interno:";
             // 
+            // Seleccionado
+            // 
+            this.Seleccionado.HeaderText = "";
+            this.Seleccionado.Name = "Seleccionado";
+            this.Seleccionado.Width = 50;
+            // 
+            // Nombre
+            // 
+            this.Nombre.HeaderText = "Nombre";
+            this.Nombre.Name = "Nombre";
+            this.Nombre.Width = 170;
+            // 
+            // UnidadDependencia
+            // 
+            this.UnidadDependencia.HeaderText = "Unidad";
+            this.UnidadDependencia.Name = "UnidadDependencia";
+            this.UnidadDependencia.Width = 80;
+            // 
+            // Cantidad
+            // 
+            this.Cantidad.HeaderText = "Cantidad";
+            this.Cantidad.Name = "Cantidad";
+            this.Cantidad.Width = 70;
+            // 
             // ProductosABM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -368,8 +345,6 @@
             this.ClientSize = new System.Drawing.Size(630, 520);
             this.Controls.Add(this.txtCodigo);
             this.Controls.Add(this.label5);
-            this.Controls.Add(this.cmbUnidad);
-            this.Controls.Add(this.label4);
             this.Controls.Add(this.txtMultiplicador);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.lblPrecioRecomendado);
@@ -417,9 +392,6 @@
         private System.Windows.Forms.CheckedListBox chkListTags;
         private System.Windows.Forms.Label lblDependencias;
         private System.Windows.Forms.DataGridView dgvDependencias;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn Seleccionado;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
         private System.Windows.Forms.Button btnRuta;
         private System.Windows.Forms.TextBox txtPrecio;
         private System.Windows.Forms.Label label2;
@@ -427,9 +399,11 @@
         private System.Windows.Forms.Label lblPrecioRecomendado;
         private System.Windows.Forms.TextBox txtMultiplicador;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.ComboBox cmbUnidad;
-        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Seleccionado;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
+        private System.Windows.Forms.DataGridViewComboBoxColumn UnidadDependencia;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
     }
 }

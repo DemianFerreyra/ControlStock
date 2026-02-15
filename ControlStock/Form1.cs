@@ -56,7 +56,7 @@ namespace ControlStock
             flowLayoutPanel1.Controls.Clear();
 
             List<Producto> productos = BaseDatos.Get().Productos;
-            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p => p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) || p.Tags.Any(t => t.ToLower() == txtFiltro.Text.ToLower()) || p.CodigoInterno.ToString().Contains(txtFiltro.Text)).ToList();
+            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p => p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) || p.Tags.Any(t => t.ToLower().Contains(txtFiltro.Text.ToLower())) || p.CodigoInterno.ToString().Contains(txtFiltro.Text)).ToList();
 
             foreach (Producto producto in productos)
             {

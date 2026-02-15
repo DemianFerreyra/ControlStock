@@ -151,16 +151,16 @@ namespace ControlStock.Datos
             if (Directory.Exists(ruta))
             {
                 if (!File.Exists(Path.Combine(ruta, "Productos.json")))
-                    error = $"El archivo de productos [{ruta + "\\Productos.json"}] no existe o no se tiene acceso.";
+                    error += $"El archivo de productos [{ruta + "\\Productos.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
 
                 if (!File.Exists(ruta + "\\Dependencias.json"))
-                    error = $"El archivo de dependencias [{ruta + "\\Dependencias.json"}] no existe o no se tiene acceso.";
+                    error += $"El archivo de dependencias [{ruta + "\\Dependencias.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
 
                 if (!File.Exists(ruta + "\\Tags.json"))
-                    error = $"El archivo de tags [{ruta + "\\Tags.json"}] no existe o no se tiene acceso.";
+                    error += $"El archivo de tags [{ruta + "\\Tags.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
 
                 if (!Directory.Exists(ruta + "\\Pedidos"))
-                    error = $"El directorio [{ruta + "\\Pedidos"}] no existe o no se tiene acceso.";
+                    error += $"El directorio [{ruta + "\\Pedidos"}] no existe o no se tiene acceso. {Environment.NewLine}";
             }
             else
             {

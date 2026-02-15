@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.WebRequestMethods;
 
 namespace ControlStock
 {
@@ -20,12 +21,9 @@ namespace ControlStock
         public ProductosABM(Producto producto = null)
         {
             InitializeComponent();
-            cmbUnidad.DataSource = Enum.GetValues(typeof(Unidad));
-            if (producto != null)
-            {
-                Producto = producto;
-                cmbUnidad.SelectedItem = Producto.Unidad;
-            }
+            UnidadDependencia.DataSource = Enum.GetValues(typeof(Unidad));
+            UnidadDependencia.ValueType = typeof(Unidad);
+            if (producto != null) Producto = producto;
             else Producto = new Producto();
 
             txtPrecio.KeyPress += SoloNumeros_KeyPress;
@@ -45,12 +43,13 @@ namespace ControlStock
 
             foreach(Dependencia dependencia in dependencias)
             {
-                bool cargada = Producto.Dependencias.ContainsKey(dependencia.Id);
+                bool cargada = Producto.Dependencias.Any(d => d.Id == dependencia.Id);
 
                 int index = dgvDependencias.Rows.Add(
                 cargada,
                 dependencia.Nombre,
-                cargada ? Producto.Dependencias[dependencia.Id] : 0
+                cargada ? Producto.Dependencias.FirstOrDefault(d => d.Id == dependencia.Id).Unidad : Unidad.Unidad,
+                cargada ? Producto.Dependencias.FirstOrDefault(d => d.Id == dependencia.Id).Gasto : 0
             );
                 dgvDependencias.Rows[index].Tag = dependencia.Id;
             }
@@ -59,7 +58,7 @@ namespace ControlStock
             txtTitulo.Text = Producto.Nombre;
             txtDescripcion.Text = Producto.Descripcion;
             txtRutaArchivo.Text = Producto.RutaArchivo;
-            if(Producto.RutaImagen != null && File.Exists(Producto.RutaImagen))
+            if(Producto.RutaImagen != null && System.IO.File.Exists(Producto.RutaImagen))
             {
                 pbImagen.Image = Image.FromFile(Producto.RutaImagen);
             }
@@ -98,7 +97,7 @@ namespace ControlStock
             Producto.RutaArchivo = txtRutaArchivo.Text;
             Producto.EsDigital = chkEsDigital.Checked;
             Producto.Precio = decimal.Parse(txtPrecio.Text);
-            Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
+            //Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
             Producto.Precio = Decimal.Parse(txtPrecio.Text);
             Producto.Multiplicador = Decimal.Parse(txtMultiplicador.Text);
             Producto.CodigoInterno = Int32.Parse(txtCodigo.Text);
@@ -122,8 +121,14 @@ namespace ControlStock
                     if (fila.Cells["Cantidad"].Value != null)
                         decimal.TryParse(fila.Cells["Cantidad"].Value.ToString(), out cantidad);
 
-                    if(!Producto.Dependencias.ContainsKey((int)fila.Tag))
-                        Producto.Dependencias.Add((int)fila.Tag, cantidad);
+                    if(!Producto.Dependencias.Any(d => d.Id == (int)fila.Tag))
+                    {
+                        DependenciaUso dependencia = new DependenciaUso();
+                        dependencia.Id = (int)fila.Tag;
+                        dependencia.Unidad = (Unidad)fila.Cells["UnidadDependencia"].Value;
+                        dependencia.Gasto = cantidad;
+                        Producto.Dependencias.Add(dependencia);
+                    }
                 }
             }
 
@@ -131,7 +136,8 @@ namespace ControlStock
             Producto productoActual = productos.FirstOrDefault(p => p.Id == Producto.Id);
             if (productoActual != null)
             {
-                productoActual = Producto;
+                int index = productos.IndexOf(productoActual);
+                productos[index] = Producto;
             }
             else
             {
@@ -209,22 +215,46 @@ namespace ControlStock
             if (e.RowIndex < 0)
                 return;
 
+            if (dgvDependencias.Columns[e.ColumnIndex].Name == "UnidadDependencia")
+            {
+                if (Producto.Dependencias.Any(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag))
+                {
+                    var dependencia = Producto.Dependencias
+                        .First(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag);
+
+                    dependencia.Unidad = (Unidad)dgvDependencias.Rows[e.RowIndex]
+                        .Cells["UnidadDependencia"].Value;
+                }
+            }
             if (dgvDependencias.Columns[e.ColumnIndex].Name == "Seleccionado")
             {
                 bool valor = Convert.ToBoolean(
                     dgvDependencias.Rows[e.RowIndex].Cells["Seleccionado"].Value
                 );
-                if (valor) Producto.Dependencias.Add((int)dgvDependencias.Rows[e.RowIndex].Tag, decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value.ToString()));
-                else Producto.Dependencias.Remove((int)dgvDependencias.Rows[e.RowIndex].Tag);
+
+                DependenciaUso dependencia = new DependenciaUso();
+                dependencia.Id = (int)dgvDependencias.Rows[e.RowIndex].Tag;
+                dependencia.Unidad = (Unidad)dgvDependencias.Rows[e.RowIndex].Cells["UnidadDependencia"].Value;
+                dependencia.Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value.ToString());
+                if (valor)
+                    Producto.Dependencias.Add(dependencia);
+                else
+                {
+                    var existente = Producto.Dependencias
+                        .FirstOrDefault(d => d.Id == dependencia.Id);
+
+                    if (existente != null)
+                        Producto.Dependencias.Remove(existente);
+                }
             }
             if (dgvDependencias.Columns[e.ColumnIndex].Name == "Cantidad")
             {
-                if (Producto.Dependencias.ContainsKey((int)dgvDependencias.Rows[e.RowIndex].Tag))
+                if (Producto.Dependencias.Any(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag))
                 {
                     if(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value == null)
-                        Producto.Dependencias[(int)dgvDependencias.Rows[e.RowIndex].Tag] = 0m;
+                        Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = 0m;
                     else
-                        Producto.Dependencias[(int)dgvDependencias.Rows[e.RowIndex].Tag] = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString());
+                        Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString());
                 }
             }
 
@@ -242,16 +272,9 @@ namespace ControlStock
             }
         }
 
-        private void cmbUnidad_SelectedIndexChanged(object sender, EventArgs e)
+        private void dgvDependencias_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
-            if(Producto != null)
-            {
-                Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
-                decimal gasto = Producto.ObtenerGasto();
-                if (Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
-                lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
-                lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
-            }
+            e.ThrowException = false;
         }
     }
 }
