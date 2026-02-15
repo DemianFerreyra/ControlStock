@@ -84,8 +84,10 @@ namespace ControlStock
                 }
             }
 
+            string imagen = producto.RutasImagenes.Count > 0 ? producto.RutasImagenes[0] : "";
+
             int index = dgvPedido.Rows.Add(
-                !string.IsNullOrWhiteSpace(producto.RutaImagen) ? Image.FromFile(producto.RutaImagen) : null,
+                !string.IsNullOrWhiteSpace(imagen) ? Image.FromFile(imagen) : null,
                 producto.Nombre,
                 1,
                 "Eliminar"

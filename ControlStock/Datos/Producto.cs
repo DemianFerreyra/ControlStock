@@ -20,7 +20,7 @@ namespace ControlStock.Datos
         public string Descripcion { get; set; }
         public bool EsDigital { get; set; }
         public string RutaArchivo { get; set; }
-        public string RutaImagen { get; set; }
+        public List<string> RutasImagenes { get; set; }
         public Unidad Unidad { get; set; }
         public decimal Precio { get; set; }
         public decimal Multiplicador { get; set; }
@@ -36,7 +36,7 @@ namespace ControlStock.Datos
             Descripcion = "";
             EsDigital = false;
             RutaArchivo = "";
-            RutaImagen = "";
+            RutasImagenes = new List<string>();
             Unidad = Unidad.Unidad;
             Precio = 0m;
             Multiplicador = 2m;

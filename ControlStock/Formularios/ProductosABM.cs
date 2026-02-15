@@ -17,10 +17,12 @@ namespace ControlStock
     public partial class ProductosABM : Form
     {
         Producto Producto { get; set; }
+        private int indiceImagen { get; set; }
 
         public ProductosABM(Producto producto = null)
         {
             InitializeComponent();
+            indiceImagen = 0;
             UnidadDependencia.DataSource = Enum.GetValues(typeof(Unidad));
             UnidadDependencia.ValueType = typeof(Unidad);
             if (producto != null) Producto = producto;
@@ -58,9 +60,9 @@ namespace ControlStock
             txtTitulo.Text = Producto.Nombre;
             txtDescripcion.Text = Producto.Descripcion;
             txtRutaArchivo.Text = Producto.RutaArchivo;
-            if(Producto.RutaImagen != null && System.IO.File.Exists(Producto.RutaImagen))
+            if(Producto.RutasImagenes.Count > 0 && System.IO.File.Exists(Producto.RutasImagenes[0]))
             {
-                pbImagen.Image = Image.FromFile(Producto.RutaImagen);
+                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[0]);
             }
             txtPrecio.Text = Producto.Precio.ToString();
             txtMultiplicador.Text = Producto.Multiplicador.ToString();
@@ -72,6 +74,7 @@ namespace ControlStock
             if(Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
             lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
             lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
+            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
         }
 
         private void btnImagen_Click(object sender, EventArgs e)
@@ -80,12 +83,13 @@ namespace ControlStock
             {
                 ofd.Title = "Seleccionar imagen";
                 ofd.Filter = "Archivos de Imagen|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
-                ofd.Multiselect = false;
+                ofd.Multiselect = true;
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     pbImagen.Image = Image.FromFile(ofd.FileName);
-                    Producto.RutaImagen = ofd.FileName;
+                    Producto.RutasImagenes.AddRange(ofd.FileNames.ToList());
+                    lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
                 }
             }
         }
@@ -198,17 +202,33 @@ namespace ControlStock
 
         private void btnRuta_Click(object sender, EventArgs e)
         {
-            using (OpenFileDialog ofd = new OpenFileDialog())
+            if (chkEsDirectorio.Checked)
             {
-                ofd.Title = "Seleccionar archivo";
-                ofd.Multiselect = false;
-
-                if (ofd.ShowDialog() == DialogResult.OK)
+                using (FolderBrowserDialog fbd = new FolderBrowserDialog())
                 {
-                    txtRutaArchivo.Text = ofd.FileName;
-                    Producto.RutaArchivo = ofd.FileName;
+                    fbd.Description = "Seleccionar directorio";
+
+                    if (fbd.ShowDialog() == DialogResult.OK)
+                    {
+                        txtRutaArchivo.Text = fbd.SelectedPath;
+                        Producto.RutaArchivo = fbd.SelectedPath;
+                    }
                 }
             }
+            else
+            {
+                using (OpenFileDialog ofd = new OpenFileDialog())
+                {
+                    ofd.Title = "Seleccionar archivo";
+                    ofd.Multiselect = false;
+
+                    if (ofd.ShowDialog() == DialogResult.OK)
+                    {
+                        txtRutaArchivo.Text = ofd.FileName;
+                        Producto.RutaArchivo = ofd.FileName;
+                    }
+                }
+            }                
         }
         private void dgvDependencias_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
@@ -275,6 +295,31 @@ namespace ControlStock
         private void dgvDependencias_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
             e.ThrowException = false;
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            if(indiceImagen + 1>= 0 && Producto.RutasImagenes.Count > indiceImagen + 1)
+            {
+                indiceImagen++;
+                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+            }
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (indiceImagen - 1 >= 0 && Producto.RutasImagenes.Count > indiceImagen - 1)
+            {
+                indiceImagen--;
+                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+            }
+        }
+
+        private void btnBorrarImagenes_Click(object sender, EventArgs e)
+        {
+            pbImagen.Image = null;
+            Producto.RutasImagenes.Clear();
+            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
         }
     }
 }

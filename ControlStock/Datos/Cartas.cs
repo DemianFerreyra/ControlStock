@@ -23,8 +23,11 @@ namespace ControlStock.Datos
 
             Nombre = producto.Nombre;
             Precio = "$ " + producto.Precio.ToString("N2");
-            if (File.Exists(producto.RutaImagen))
-                Imagen = Image.FromFile(producto.RutaImagen);
+
+            string imagen = producto.RutasImagenes.Count > 0 ? producto.RutasImagenes[0] : "";
+
+            if (!string.IsNullOrWhiteSpace(imagen) && File.Exists(imagen))
+                Imagen = Image.FromFile(imagen);
         }
         public string Nombre
         {
