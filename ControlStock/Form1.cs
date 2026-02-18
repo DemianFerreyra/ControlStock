@@ -145,6 +145,22 @@ DataGridViewImageCellLayout.Zoom;
             BaseDatos.Get().GuardarPedido(pedido, BaseDatos.Get().RutaBase);
 
 
+            if (BaseDatos.Get().ConfiguracionEmpresa.GeneraTickets)
+            {
+                try
+                {
+
+                    TicketPrinter printer = new TicketPrinter(pedido);
+                    //printer.Imprimir();
+                    printer.Preview();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Pedido numero [{pedido.Id}] cerrado. Error al intentar imprimir ticket. {ex.Message}");
+                }
+            }
+                
+
             pedido = new Pedido();
             lblPrecio.Text = "Precio:";
             txtObservaciones.Clear();
@@ -168,6 +184,10 @@ DataGridViewImageCellLayout.Zoom;
         {
             frmConfiguracion frmConfiguracion = new frmConfiguracion();
             frmConfiguracion.ShowDialog();
+        }
+        private void registroToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
         #endregion
     }
