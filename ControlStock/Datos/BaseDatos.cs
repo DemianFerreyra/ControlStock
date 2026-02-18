@@ -64,6 +64,10 @@ namespace ControlStock.Datos
                 {
                     Directory.CreateDirectory(Path.Combine(ruta, "Pedidos"));
                 }
+                if (!Directory.Exists(Path.Combine(ruta, "Productos")))
+                {
+                    Directory.CreateDirectory(Path.Combine(ruta, "Productos"));
+                }
             }
             else
             {
@@ -185,6 +189,9 @@ namespace ControlStock.Datos
 
                 if (!Directory.Exists(ruta + "\\Pedidos"))
                     error += $"El directorio [{ruta + "\\Pedidos"}] no existe o no se tiene acceso. {Environment.NewLine}";
+
+                if (!Directory.Exists(ruta + "\\Productos"))
+                    error += $"El directorio [{ruta + "\\Productos"}] no existe o no se tiene acceso. {Environment.NewLine}";
             }
             else
             {

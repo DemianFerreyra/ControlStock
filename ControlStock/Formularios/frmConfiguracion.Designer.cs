@@ -33,6 +33,7 @@
             this.pbImagen = new System.Windows.Forms.PictureBox();
             this.chkTicket = new System.Windows.Forms.CheckBox();
             this.btnGuardar = new System.Windows.Forms.Button();
+            this.chkGuardaCopiaImagen = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             this.SuspendLayout();
             // 
@@ -47,11 +48,11 @@
             // 
             // txtNombre
             // 
-            this.txtNombre.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtNombre.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNombre.Location = new System.Drawing.Point(69, 163);
             this.txtNombre.Name = "txtNombre";
-            this.txtNombre.Size = new System.Drawing.Size(197, 20);
+            this.txtNombre.Size = new System.Drawing.Size(214, 20);
             this.txtNombre.TabIndex = 1;
             // 
             // pbImagen
@@ -61,7 +62,7 @@
             this.pbImagen.BackColor = System.Drawing.SystemColors.ActiveBorder;
             this.pbImagen.Location = new System.Drawing.Point(69, 12);
             this.pbImagen.Name = "pbImagen";
-            this.pbImagen.Size = new System.Drawing.Size(167, 145);
+            this.pbImagen.Size = new System.Drawing.Size(184, 145);
             this.pbImagen.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbImagen.TabIndex = 2;
             this.pbImagen.TabStop = false;
@@ -69,7 +70,8 @@
             // 
             // chkTicket
             // 
-            this.chkTicket.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.chkTicket.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.chkTicket.AutoSize = true;
             this.chkTicket.Location = new System.Drawing.Point(69, 194);
             this.chkTicket.Name = "chkTicket";
@@ -81,7 +83,7 @@
             // btnGuardar
             // 
             this.btnGuardar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnGuardar.Location = new System.Drawing.Point(190, 215);
+            this.btnGuardar.Location = new System.Drawing.Point(207, 243);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(83, 28);
             this.btnGuardar.TabIndex = 9;
@@ -89,11 +91,24 @@
             this.btnGuardar.UseVisualStyleBackColor = true;
             this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
             // 
+            // chkGuardaCopiaImagen
+            // 
+            this.chkGuardaCopiaImagen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkGuardaCopiaImagen.AutoSize = true;
+            this.chkGuardaCopiaImagen.Location = new System.Drawing.Point(69, 217);
+            this.chkGuardaCopiaImagen.Name = "chkGuardaCopiaImagen";
+            this.chkGuardaCopiaImagen.Size = new System.Drawing.Size(153, 17);
+            this.chkGuardaCopiaImagen.TabIndex = 10;
+            this.chkGuardaCopiaImagen.Text = "Guarda copia de imagenes";
+            this.chkGuardaCopiaImagen.UseVisualStyleBackColor = true;
+            // 
             // frmConfiguracion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(285, 255);
+            this.ClientSize = new System.Drawing.Size(302, 283);
+            this.Controls.Add(this.chkGuardaCopiaImagen);
             this.Controls.Add(this.btnGuardar);
             this.Controls.Add(this.chkTicket);
             this.Controls.Add(this.pbImagen);
@@ -114,5 +129,6 @@
         private System.Windows.Forms.PictureBox pbImagen;
         private System.Windows.Forms.CheckBox chkTicket;
         private System.Windows.Forms.Button btnGuardar;
+        private System.Windows.Forms.CheckBox chkGuardaCopiaImagen;
     }
 }

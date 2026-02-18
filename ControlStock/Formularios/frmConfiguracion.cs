@@ -25,8 +25,10 @@ namespace ControlStock.Formularios
                 if (!string.IsNullOrWhiteSpace(Configuracion.Imagen) && File.Exists(Configuracion.Imagen))
                 {
                     pbImagen.Image = Image.FromFile(Configuracion.Imagen);
+               
                 }
-                chkTicket.Checked = Configuracion.GeneraTickets;              
+                chkTicket.Checked = Configuracion.GeneraTickets;
+                chkGuardaCopiaImagen.Checked = Configuracion.GuardaCopiaImagenes;
             }
             else Configuracion = new ConfiguracionEmpresa();
         }
@@ -34,7 +36,8 @@ namespace ControlStock.Formularios
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             Configuracion.Nombre = txtNombre.Text;
-            Configuracion.GeneraTickets = chkTicket.Checked;    
+            Configuracion.GeneraTickets = chkTicket.Checked;
+            Configuracion.GuardaCopiaImagenes = chkGuardaCopiaImagen.Checked;
             BaseDatos.Get().ConfiguracionEmpresa = Configuracion;
 
             BaseDatos.Get().GuardarConfiguracion(BaseDatos.Get().RutaBase);

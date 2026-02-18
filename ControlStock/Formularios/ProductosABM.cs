@@ -88,7 +88,11 @@ namespace ControlStock
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     pbImagen.Image = Image.FromFile(ofd.FileName);
-                    Producto.RutasImagenes.AddRange(ofd.FileNames.ToList());
+                    foreach (string rutaOriginal in ofd.FileNames)
+                    {
+                        string rutaFinal = rutaOriginal;
+                        Producto.RutasImagenes.Add(rutaFinal);
+                    }
                     lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
                 }
             }
@@ -106,6 +110,50 @@ namespace ControlStock
             Producto.Multiplicador = Decimal.Parse(txtMultiplicador.Text);
             Producto.CodigoInterno = Int32.Parse(txtCodigo.Text);
             Producto.Tags = chkListTags.CheckedItems.Cast<string>().ToList();
+
+
+            List<string> rutasNuevas = new List<string>();
+            foreach(string imagen in Producto.RutasImagenes)
+            {
+                string rutaFinal = imagen;
+                var config = BaseDatos.Get().ConfiguracionEmpresa;
+                string rutaBase = BaseDatos.Get().RutaBase;
+
+
+                if (config.GuardaCopiaImagenes)
+                {
+                    string rutaOriginalFull = Path.GetFullPath(imagen);
+                    string rutaBaseFull = Path.GetFullPath(Path.Combine(rutaBase, "Productos"));
+                    if (!rutaOriginalFull.StartsWith(rutaBaseFull, StringComparison.OrdinalIgnoreCase))
+                    {
+                        string nombreArchivo = Path.GetFileName(rutaOriginalFull);
+                        string extension = Path.GetExtension(nombreArchivo);
+                        int contador = 1;
+                        rutaFinal = Path.Combine(
+                                rutaBaseFull,
+                                $"{Producto.Nombre}_{contador}{extension}"
+                            );
+
+                        while (System.IO.File.Exists(rutaFinal))
+                        {
+                            extension = Path.GetExtension(nombreArchivo);
+
+                            rutaFinal = Path.Combine(
+                                rutaBaseFull,
+                                $"{Producto.Nombre}_{contador}{extension}"
+                            );
+
+                            contador++;
+                        }
+
+                        System.IO.File.Copy(rutaOriginalFull, rutaFinal);
+                    }
+                }
+                rutasNuevas.Add(rutaFinal);
+            }
+            Producto.RutasImagenes.Clear();
+            Producto.RutasImagenes.AddRange(rutasNuevas);
+
 
             foreach (DataGridViewRow fila in dgvDependencias.Rows)
             {
