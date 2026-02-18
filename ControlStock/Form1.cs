@@ -46,6 +46,8 @@ namespace ControlStock
                 }
             }
             pedido = new Pedido();
+            ((DataGridViewImageColumn)dgvPedido.Columns["Imagen"]).ImageLayout =
+DataGridViewImageCellLayout.Zoom;
             CargarListaProductos();
         }
         public Pedido pedido { get; set; }
@@ -113,7 +115,7 @@ namespace ControlStock
         #region Metodos formulario
         private void dgvPedido_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvPedido.Columns[e.ColumnIndex].Name == "Quitar")
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvPedido.Columns[e.ColumnIndex].Name == "Quitar")
             {
                 dgvPedido.Rows.RemoveAt(e.RowIndex);
                 CalcularPrecio();
@@ -161,6 +163,11 @@ namespace ControlStock
         {
             frmTagsABM frmTags = new frmTagsABM();
             frmTags.ShowDialog();
+        }
+        private void configuracionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmConfiguracion frmConfiguracion = new frmConfiguracion();
+            frmConfiguracion.ShowDialog();
         }
         #endregion
     }

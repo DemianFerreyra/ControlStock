@@ -84,6 +84,7 @@
     <Compile Include="Datos\Cartas.Designer.cs">
       <DependentUpon>Cartas.cs</DependentUpon>
     </Compile>
+    <Compile Include="Datos\ConfiguracionEmpresa.cs" />
     <Compile Include="Datos\Dependencia.cs" />
     <Compile Include="Datos\Pedido.cs" />
     <Compile Include="Datos\Producto.cs" />
@@ -93,6 +94,12 @@
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmConfiguracion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmConfiguracion.Designer.cs">
+      <DependentUpon>frmConfiguracion.cs</DependentUpon>
     </Compile>
     <Compile Include="Formularios\frmTagsABM.cs">
       <SubType>Form</SubType>
@@ -125,6 +132,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\frmConfiguracion.resx">
+      <DependentUpon>frmConfiguracion.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\frmTagsABM.resx">
       <DependentUpon>frmTagsABM.cs</DependentUpon>

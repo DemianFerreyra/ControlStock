@@ -15,6 +15,7 @@ namespace ControlStock.Datos
     public class BaseDatos
     {
         private static BaseDatos _baseDatos { get; set; }
+        public ConfiguracionEmpresa ConfiguracionEmpresa { get; set; }
         public List<Producto> Productos { get; set; }
         public List<Dependencia> Dependencias { get; set; }
         public List<string> Tags { get; set; }
@@ -43,6 +44,10 @@ namespace ControlStock.Datos
             error = "";
             if (Directory.Exists(ruta))
             {
+                if (!File.Exists(Path.Combine(ruta, "ConfiguracionEmpresa.json")))
+                {
+                    File.WriteAllText(Path.Combine(ruta, "ConfiguracionEmpresa.json"), "");
+                }
                 if (!File.Exists(Path.Combine(ruta, "Productos.json")))
                 {
                     File.WriteAllText(Path.Combine(ruta, "Productos.json"), "");
@@ -67,6 +72,17 @@ namespace ControlStock.Datos
                 else
                     error = $"La ruta de base de datos [{ruta}] no existe o no se tiene acceso.";
             }
+        }
+        public void GuardarConfiguracion(string ruta)
+        {
+            string error = ExistenRutas(ruta);
+            if (string.IsNullOrWhiteSpace(error))
+            {
+                string jsonEmpresa = JsonConvert.SerializeObject(ConfiguracionEmpresa);
+                string archivo = Path.Combine(ruta, "ConfiguracionEmpresa.json");
+                File.WriteAllText(archivo, jsonEmpresa);
+            }
+            else throw new Exception(error);
         }
         public void GuardarProductos(string ruta)
         {
@@ -126,6 +142,11 @@ namespace ControlStock.Datos
             string error = ExistenRutas(ruta);
             if (string.IsNullOrWhiteSpace(error))
             {
+                string archivoEmpresa = Path.Combine(ruta, "ConfiguracionEmpresa.json");
+                string jsonEmpresa = File.ReadAllText(archivoEmpresa);
+                ConfiguracionEmpresa = JsonConvert.DeserializeObject<ConfiguracionEmpresa>(jsonEmpresa);
+                if (ConfiguracionEmpresa == null) ConfiguracionEmpresa = new ConfiguracionEmpresa();
+
                 string archivo = Path.Combine(ruta, "Productos.json");
                 string json = File.ReadAllText(archivo);
                 Productos = JsonConvert.DeserializeObject<List<Producto>>(json);
@@ -150,6 +171,9 @@ namespace ControlStock.Datos
             string error = "";
             if (Directory.Exists(ruta))
             {
+                if (!File.Exists(Path.Combine(ruta, "ConfiguracionEmpresa.json")))
+                    error += $"El archivo de configuracion [{ruta + "\\ConfiguracionEmpresa.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
+
                 if (!File.Exists(Path.Combine(ruta, "Productos.json")))
                     error += $"El archivo de productos [{ruta + "\\Productos.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
 
