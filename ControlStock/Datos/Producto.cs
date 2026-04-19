@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -27,6 +28,9 @@ namespace ControlStock.Datos
         public int CodigoInterno { get; set; }
         public List<string> Tags { get; set; }
         public List<DependenciaUso> Dependencias { get; set; }
+        public List<Producto> Variantes { get; set; }
+        [JsonIgnore]
+        public Producto Padre { get; set; }
 
 
         public Producto()
@@ -42,6 +46,7 @@ namespace ControlStock.Datos
             Multiplicador = 2m;
             Tags = new List<string>();
             Dependencias = new List<DependenciaUso>();
+            Variantes = new List<Producto>();
         }
         public decimal ObtenerGasto()
         {

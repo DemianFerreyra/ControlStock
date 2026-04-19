@@ -4,11 +4,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Documents;
 using System.Windows.Forms;
 using static System.Net.WebRequestMethods;
 
@@ -18,10 +20,23 @@ namespace ControlStock
     {
         Producto Producto { get; set; }
         private int indiceImagen { get; set; }
+        private bool esVariante { get; set; }
 
-        public ProductosABM(Producto producto = null)
-        {
+        #region Inicializacion
+        public ProductosABM(Producto producto = null, bool _esVariante = false)
+        {          
             InitializeComponent();
+            if (producto.Variantes != null && producto.Variantes.Count > 0)
+            {
+                dgvDependencias.Enabled = false;
+                txtPrecio.Enabled = false;
+                txtMultiplicador.Enabled = false;
+            }
+            if (_esVariante)
+            {
+                esVariante = _esVariante;
+                btnAgregarVariante.Enabled = false;
+            }
             indiceImagen = 0;
             UnidadDependencia.DataSource = Enum.GetValues(typeof(Unidad));
             UnidadDependencia.ValueType = typeof(Unidad);
@@ -60,7 +75,7 @@ namespace ControlStock
             txtTitulo.Text = Producto.Nombre;
             txtDescripcion.Text = Producto.Descripcion;
             txtRutaArchivo.Text = Producto.RutaArchivo;
-            if(Producto.RutasImagenes.Count > 0 && System.IO.File.Exists(Producto.RutasImagenes[0]))
+            if (Producto.RutasImagenes.Count > 0 && System.IO.File.Exists(Producto.RutasImagenes[0]))
             {
                 pbImagen.Image = Image.FromFile(Producto.RutasImagenes[0]);
             }
@@ -68,6 +83,8 @@ namespace ControlStock
             txtMultiplicador.Text = Producto.Multiplicador.ToString();
             txtCodigo.Text = Producto.CodigoInterno.ToString();
             chkEsDigital.Checked = Producto.EsDigital;
+            ActualizarVariantes();
+
 
 
             decimal gasto = Producto.ObtenerGasto();
@@ -76,6 +93,24 @@ namespace ControlStock
             lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
             lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
         }
+        #endregion
+        #region Metodos privados
+        private void ActualizarVariantes()
+        {
+            dgvVariantes.Rows.Clear();
+            foreach (Producto variante in Producto.Variantes)
+            {
+                int index = dgvVariantes.Rows.Add(
+                    variante.Nombre,
+                    variante.Precio,
+                    "Ver producto",
+                    "Eliminar"
+                    );
+                dgvVariantes.Rows[index].Tag = variante.Id;
+            }
+        }
+        #endregion
+        #region clicks
 
         private void btnImagen_Click(object sender, EventArgs e)
         {
@@ -97,14 +132,20 @@ namespace ControlStock
                 }
             }
         }
-
         private void btnGuardar_Click(object sender, EventArgs e)
         {
+            if (esVariante)
+            {
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+
+            var culture = new CultureInfo("es-AR");
             Producto.Nombre = txtTitulo.Text;
             Producto.Descripcion = txtDescripcion.Text;
             Producto.RutaArchivo = txtRutaArchivo.Text;
             Producto.EsDigital = chkEsDigital.Checked;
-            Producto.Precio = decimal.Parse(txtPrecio.Text);
+            Producto.Precio = decimal.Parse(txtPrecio.Text, NumberStyles.Any, culture);
             //Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
             Producto.Precio = Decimal.Parse(txtPrecio.Text);
             Producto.Multiplicador = Decimal.Parse(txtMultiplicador.Text);
@@ -171,7 +212,7 @@ namespace ControlStock
                     decimal cantidad = 0m;
 
                     if (fila.Cells["Cantidad"].Value != null)
-                        decimal.TryParse(fila.Cells["Cantidad"].Value.ToString(), out cantidad);
+                        decimal.TryParse(fila.Cells["Cantidad"].Value.ToString(), NumberStyles.Any, culture, out cantidad);
 
                     if(!Producto.Dependencias.Any(d => d.Id == (int)fila.Tag))
                     {
@@ -208,46 +249,6 @@ namespace ControlStock
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
-
-        private void chkEsDigital_CheckedChanged(object sender, EventArgs e)
-        {
-            if (chkEsDigital.Checked)
-            {
-                txtRutaArchivo.Enabled = true;
-                btnRuta.Enabled = true;
-            }
-            else 
-            { 
-                txtRutaArchivo.Enabled = false; 
-                btnRuta.Enabled = false;
-            }
-        }
-
-        private void dgvDependencias_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
-        {
-            if (dgvDependencias.CurrentCell.ColumnIndex == 2) 
-            {
-                TextBox tb = e.Control as TextBox;
-
-                if (tb != null)
-                {
-                    tb.KeyPress -= SoloNumeros_KeyPress;
-                    tb.KeyPress += SoloNumeros_KeyPress;
-                }
-                //CalcularPrecioRecomendado();
-            }
-        }
-
-        private void SoloNumeros_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsControl(e.KeyChar) &&
-    !char.IsDigit(e.KeyChar) &&
-    e.KeyChar != ',')
-            {
-                e.Handled = true;
-            }
-        }
-
         private void btnRuta_Click(object sender, EventArgs e)
         {
             if (chkEsDirectorio.Checked)
@@ -276,10 +277,126 @@ namespace ControlStock
                         Producto.RutaArchivo = ofd.FileName;
                     }
                 }
-            }                
+            }
         }
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            if (indiceImagen + 1 >= 0 && Producto.RutasImagenes.Count > indiceImagen + 1)
+            {
+                indiceImagen++;
+                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+            }
+        }
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (indiceImagen - 1 >= 0 && Producto.RutasImagenes.Count > indiceImagen - 1)
+            {
+                indiceImagen--;
+                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+            }
+        }
+        private void btnBorrarImagenes_Click(object sender, EventArgs e)
+        {
+            pbImagen.Image = null;
+            Producto.RutasImagenes.Clear();
+            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
+        }
+        private void btnAgregarVariante_Click(object sender, EventArgs e)
+        {
+            Producto variante = new Producto();
+            variante.Dependencias = Producto.Dependencias;
+            variante.Tags = Producto.Tags;
+            variante.EsDigital = Producto.EsDigital;
+            variante.Multiplicador = Producto.Multiplicador;
+            variante.Precio = Producto.Precio;
+            variante.RutaArchivo = Producto.RutaArchivo;
+            variante.Variantes = Producto.Variantes;
+
+            ProductosABM frmVariante = new ProductosABM(variante, true);
+            DialogResult result = frmVariante.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                frmVariante.Producto.Variantes = new List<Producto>();
+                Producto.Variantes.Add(frmVariante.Producto);
+                dgvVariantes.Rows.Clear();
+                ActualizarVariantes();
+            }
+        }
+        private void dgvVariantes_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvVariantes.Columns[e.ColumnIndex] is DataGridViewButtonColumn)
+            {
+                var row = dgvVariantes.Rows[e.RowIndex];
+                int id = (int)row.Tag;
+                Producto variante = Producto.Variantes.First(v => v.Id == id);
+                if(dgvVariantes.Columns[e.ColumnIndex].Name == "clBorrar")
+                {
+                    Producto.Variantes.Remove(variante);
+                    ActualizarVariantes();
+                    return;
+                }
+              
+
+
+                variante.Variantes = Producto.Variantes.Where(v => v.Id != id).ToList();
+                ProductosABM frmVariante = new ProductosABM(variante, true);
+                DialogResult result = frmVariante.ShowDialog();
+                if (result == DialogResult.OK)
+                {
+                    variante.Variantes = new List<Producto>();
+                    ActualizarVariantes();
+                }
+            }
+        }
+        #endregion
+        #region otros metodos formulario
+        private void chkEsDigital_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkEsDigital.Checked)
+            {
+                chkEsDigital.Checked = true;
+                txtRutaArchivo.Enabled = true;
+                btnRuta.Enabled = true;
+            }
+            else if(!chkEsDigital.Checked)
+            {
+                chkEsDirectorio.Checked = false;
+                txtRutaArchivo.Enabled = false;
+            }
+            else if (!chkEsDigital.Checked && !chkEsDirectorio.Checked)
+            {
+                txtRutaArchivo.Enabled = false;
+                btnRuta.Enabled = false;
+            }
+        }
+        private void dgvDependencias_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            if (dgvDependencias.CurrentCell.ColumnIndex == 3) 
+            {
+                TextBox tb = e.Control as TextBox;
+
+                if (tb != null)
+                {
+                    tb.KeyPress -= SoloNumeros_KeyPress;
+                    tb.KeyPress += SoloNumeros_KeyPress;
+                }
+                //CalcularPrecioRecomendado();
+            }
+        }
+        private void SoloNumeros_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) &&
+    !char.IsDigit(e.KeyChar) &&
+    e.KeyChar != ',')
+            {
+                e.Handled = true;
+            }
+        }      
         private void dgvDependencias_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            var culture = new CultureInfo("es-AR");
             if (e.RowIndex < 0)
                 return;
 
@@ -303,7 +420,7 @@ namespace ControlStock
                 DependenciaUso dependencia = new DependenciaUso();
                 dependencia.Id = (int)dgvDependencias.Rows[e.RowIndex].Tag;
                 dependencia.Unidad = (Unidad)dgvDependencias.Rows[e.RowIndex].Cells["UnidadDependencia"].Value;
-                dependencia.Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value.ToString());
+                dependencia.Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value.ToString(), NumberStyles.Any, culture);
                 if (valor)
                     Producto.Dependencias.Add(dependencia);
                 else
@@ -322,7 +439,7 @@ namespace ControlStock
                     if(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value == null)
                         Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = 0m;
                     else
-                        Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString());
+                        Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString(), NumberStyles.Any, culture);
                 }
             }
 
@@ -331,7 +448,6 @@ namespace ControlStock
             lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
             lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
         }
-
         private void dgvDependencias_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
             if (dgvDependencias.IsCurrentCellDirty)
@@ -339,35 +455,37 @@ namespace ControlStock
                 dgvDependencias.CommitEdit(DataGridViewDataErrorContexts.Commit);
             }
         }
-
         private void dgvDependencias_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
             e.ThrowException = false;
-        }
-
-        private void btnSiguiente_Click(object sender, EventArgs e)
+        }    
+        private void chkEsDirectorio_CheckedChanged(object sender, EventArgs e)
         {
-            if(indiceImagen + 1>= 0 && Producto.RutasImagenes.Count > indiceImagen + 1)
+            if (chkEsDirectorio.Checked)
             {
-                indiceImagen++;
-                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+                chkEsDigital.Checked = true;
+                chkEsDirectorio.Checked = true;
+                txtRutaArchivo.Enabled = true;
+                btnRuta.Enabled = true;
+            }
+            else if(!chkEsDigital.Checked && !chkEsDirectorio.Checked)
+            {
+                txtRutaArchivo.Enabled = false;
+                btnRuta.Enabled = false;
             }
         }
-
-        private void btnAnterior_Click(object sender, EventArgs e)
+        private void txtMultiplicador_TextChanged(object sender, EventArgs e)
         {
-            if (indiceImagen - 1 >= 0 && Producto.RutasImagenes.Count > indiceImagen - 1)
-            {
-                indiceImagen--;
-                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
-            }
-        }
+            var culture = new CultureInfo("es-AR");
+            decimal.TryParse(txtMultiplicador.Text, NumberStyles.Any, culture, out decimal result);
+            Producto.Multiplicador = result != 0 ? result : Producto.Multiplicador;
 
-        private void btnBorrarImagenes_Click(object sender, EventArgs e)
-        {
-            pbImagen.Image = null;
-            Producto.RutasImagenes.Clear();
-            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
+            decimal gasto = Producto.ObtenerGasto();
+            if (Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
+            lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
+            lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
         }
+        #endregion
+
     }
 }

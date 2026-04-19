@@ -67,6 +67,10 @@ DataGridViewImageCellLayout.Zoom;
                 {
                     AgregarProductoAlCarrito(producto);
                 };
+                card.EliminarClick += (s, e) =>
+                {
+                    EliminarProducto(producto);
+                };
 
                 flowLayoutPanel1.Controls.Add(card);
             }
@@ -96,6 +100,11 @@ DataGridViewImageCellLayout.Zoom;
             );
             dgvPedido.Rows[index].Tag = producto;
             CalcularPrecio();
+        }
+        private void EliminarProducto(Producto producto)
+        {
+            BaseDatos.Get().Productos.Remove(producto);
+            CargarListaProductos();
         }
         private void CalcularPrecio()
         {
@@ -190,5 +199,10 @@ DataGridViewImageCellLayout.Zoom;
 
         }
         #endregion
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            BaseDatos.Get().GuardarProductos(BaseDatos.Get().RutaBase);
+        }
     }
 }
