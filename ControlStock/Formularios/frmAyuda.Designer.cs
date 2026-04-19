@@ -39,7 +39,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::ControlStock.Properties.Resources.Logo;
+            this.pictureBox1.Image = global::Costify.Properties.Resources.Logo;
             this.pictureBox1.Location = new System.Drawing.Point(11, 25);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(161, 159);

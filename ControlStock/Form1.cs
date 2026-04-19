@@ -23,15 +23,15 @@ namespace ControlStock
 
             if (string.IsNullOrWhiteSpace(BaseDatos.Get().RutaBase))
             {
-                using (FolderBrowserDialog fbd = new FolderBrowserDialog())
-                {
-                    fbd.Description = "Seleccionar directorio";
-
-                    if (fbd.ShowDialog() == DialogResult.OK)
-                    {
-                        BaseDatos.Get().RutaBase = fbd.SelectedPath;
-                    }
-                }
+                MessageBox.Show(
+    "La ruta base no está configurada.\n\n" +
+    "Por favor, configure la clave 'RutaBase' en el archivo 'Costify.exe.config' para poder utilizar la aplicación.\n\n" +
+    "Debe crear una carpeta para la base de datos y especificar su ruta en dicha configuración.",
+    "Configuración requerida",
+    MessageBoxButtons.OK,
+    MessageBoxIcon.Warning
+);
+                Application.Exit();
             }
 
             try
