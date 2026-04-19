@@ -39,6 +39,9 @@ namespace ControlStock
             this.configuracionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.registroToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.lblPaginas = new System.Windows.Forms.Label();
+            this.numPagina = new System.Windows.Forms.NumericUpDown();
+            this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.txtFiltro = new System.Windows.Forms.TextBox();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
@@ -51,11 +54,14 @@ namespace ControlStock
             this.btnFinalizarPedido = new System.Windows.Forms.Button();
             this.txtObservaciones = new System.Windows.Forms.TextBox();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.label3 = new System.Windows.Forms.Label();
+            this.ayudaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numPagina)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPedido)).BeginInit();
             this.SuspendLayout();
             // 
@@ -64,7 +70,8 @@ namespace ControlStock
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.dATOSToolStripMenuItem,
             this.configuracionToolStripMenuItem,
-            this.registroToolStripMenuItem});
+            this.registroToolStripMenuItem,
+            this.ayudaToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(1247, 24);
@@ -84,21 +91,21 @@ namespace ControlStock
             // productosToolStripMenuItem
             // 
             this.productosToolStripMenuItem.Name = "productosToolStripMenuItem";
-            this.productosToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.productosToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
             this.productosToolStripMenuItem.Text = "Agregar producto";
             this.productosToolStripMenuItem.Click += new System.EventHandler(this.productosToolStripMenuItem_Click);
             // 
             // dependenciasToolStripMenuItem
             // 
             this.dependenciasToolStripMenuItem.Name = "dependenciasToolStripMenuItem";
-            this.dependenciasToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.dependenciasToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
             this.dependenciasToolStripMenuItem.Text = "Dependencias";
             this.dependenciasToolStripMenuItem.Click += new System.EventHandler(this.dependenciasToolStripMenuItem_Click);
             // 
             // tagsToolStripMenuItem
             // 
             this.tagsToolStripMenuItem.Name = "tagsToolStripMenuItem";
-            this.tagsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.tagsToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
             this.tagsToolStripMenuItem.Text = "Tags";
             this.tagsToolStripMenuItem.Click += new System.EventHandler(this.tagsToolStripMenuItem_Click);
             // 
@@ -125,19 +132,63 @@ namespace ControlStock
             // splitContainer1.Panel1
             // 
             this.splitContainer1.Panel1.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.splitContainer1.Panel1.Controls.Add(this.lblPaginas);
+            this.splitContainer1.Panel1.Controls.Add(this.numPagina);
+            this.splitContainer1.Panel1.Controls.Add(this.label2);
             this.splitContainer1.Panel1.Controls.Add(this.label1);
             this.splitContainer1.Panel1.Controls.Add(this.txtFiltro);
             this.splitContainer1.Panel1.Controls.Add(this.flowLayoutPanel1);
             // 
             // splitContainer1.Panel2
             // 
+            this.splitContainer1.Panel2.Controls.Add(this.label3);
             this.splitContainer1.Panel2.Controls.Add(this.dgvPedido);
             this.splitContainer1.Panel2.Controls.Add(this.lblPrecio);
             this.splitContainer1.Panel2.Controls.Add(this.btnFinalizarPedido);
             this.splitContainer1.Panel2.Controls.Add(this.txtObservaciones);
             this.splitContainer1.Size = new System.Drawing.Size(1247, 596);
-            this.splitContainer1.SplitterDistance = 907;
+            this.splitContainer1.SplitterDistance = 839;
             this.splitContainer1.TabIndex = 1;
+            // 
+            // lblPaginas
+            // 
+            this.lblPaginas.AutoSize = true;
+            this.lblPaginas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPaginas.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lblPaginas.Location = new System.Drawing.Point(559, 12);
+            this.lblPaginas.Name = "lblPaginas";
+            this.lblPaginas.Size = new System.Drawing.Size(25, 16);
+            this.lblPaginas.TabIndex = 6;
+            this.lblPaginas.Text = "(1)";
+            // 
+            // numPagina
+            // 
+            this.numPagina.Location = new System.Drawing.Point(490, 10);
+            this.numPagina.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numPagina.Name = "numPagina";
+            this.numPagina.Size = new System.Drawing.Size(68, 20);
+            this.numPagina.TabIndex = 5;
+            this.numPagina.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numPagina.ValueChanged += new System.EventHandler(this.numPagina_ValueChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label2.Location = new System.Drawing.Point(338, 12);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(146, 16);
+            this.label2.TabIndex = 4;
+            this.label2.Text = "Seleccionar pagina:";
             // 
             // label1
             // 
@@ -152,7 +203,7 @@ namespace ControlStock
             // 
             // txtFiltro
             // 
-            this.txtFiltro.Location = new System.Drawing.Point(68, 10);
+            this.txtFiltro.Location = new System.Drawing.Point(69, 10);
             this.txtFiltro.Name = "txtFiltro";
             this.txtFiltro.Size = new System.Drawing.Size(243, 20);
             this.txtFiltro.TabIndex = 1;
@@ -166,7 +217,7 @@ namespace ControlStock
             this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 36);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(878, 548);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(824, 555);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // dgvPedido
@@ -183,7 +234,7 @@ namespace ControlStock
             this.dgvPedido.Name = "dgvPedido";
             this.dgvPedido.ReadOnly = true;
             this.dgvPedido.RowTemplate.Height = 60;
-            this.dgvPedido.Size = new System.Drawing.Size(310, 312);
+            this.dgvPedido.Size = new System.Drawing.Size(378, 312);
             this.dgvPedido.TabIndex = 3;
             this.dgvPedido.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPedido_CellClick);
             // 
@@ -217,9 +268,9 @@ namespace ControlStock
             this.lblPrecio.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPrecio.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrecio.Location = new System.Drawing.Point(11, 543);
+            this.lblPrecio.Location = new System.Drawing.Point(13, 548);
             this.lblPrecio.Name = "lblPrecio";
-            this.lblPrecio.Size = new System.Drawing.Size(127, 35);
+            this.lblPrecio.Size = new System.Drawing.Size(214, 35);
             this.lblPrecio.TabIndex = 2;
             this.lblPrecio.Text = "Precio:";
             this.lblPrecio.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -230,7 +281,7 @@ namespace ControlStock
             this.btnFinalizarPedido.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.btnFinalizarPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFinalizarPedido.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.btnFinalizarPedido.Location = new System.Drawing.Point(177, 545);
+            this.btnFinalizarPedido.Location = new System.Drawing.Point(245, 549);
             this.btnFinalizarPedido.Name = "btnFinalizarPedido";
             this.btnFinalizarPedido.Size = new System.Drawing.Size(147, 35);
             this.btnFinalizarPedido.TabIndex = 1;
@@ -243,16 +294,32 @@ namespace ControlStock
             this.txtObservaciones.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtObservaciones.Location = new System.Drawing.Point(14, 344);
+            this.txtObservaciones.Location = new System.Drawing.Point(14, 360);
             this.txtObservaciones.Multiline = true;
             this.txtObservaciones.Name = "txtObservaciones";
-            this.txtObservaciones.Size = new System.Drawing.Size(310, 195);
+            this.txtObservaciones.Size = new System.Drawing.Size(378, 183);
             this.txtObservaciones.TabIndex = 0;
             // 
             // contextMenuStrip1
             // 
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(13, 342);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(81, 13);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "Observaciones:";
+            // 
+            // ayudaToolStripMenuItem
+            // 
+            this.ayudaToolStripMenuItem.Name = "ayudaToolStripMenuItem";
+            this.ayudaToolStripMenuItem.Size = new System.Drawing.Size(53, 20);
+            this.ayudaToolStripMenuItem.Text = "Ayuda";
+            this.ayudaToolStripMenuItem.Click += new System.EventHandler(this.ayudaToolStripMenuItem_Click);
             // 
             // Form1
             // 
@@ -272,6 +339,7 @@ namespace ControlStock
             this.splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.numPagina)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPedido)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -300,6 +368,11 @@ namespace ControlStock
         private System.Windows.Forms.ToolStripMenuItem tagsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem configuracionToolStripMenuItem;
         private ToolStripMenuItem registroToolStripMenuItem;
+        private Label label2;
+        private NumericUpDown numPagina;
+        private Label lblPaginas;
+        private Label label3;
+        private ToolStripMenuItem ayudaToolStripMenuItem;
     }
 }
 

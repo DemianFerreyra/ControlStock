@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace ControlStock
 {
@@ -19,6 +20,19 @@ namespace ControlStock
         public Form1()
         {
             InitializeComponent();
+
+            if (string.IsNullOrWhiteSpace(BaseDatos.Get().RutaBase))
+            {
+                using (FolderBrowserDialog fbd = new FolderBrowserDialog())
+                {
+                    fbd.Description = "Seleccionar directorio";
+
+                    if (fbd.ShowDialog() == DialogResult.OK)
+                    {
+                        BaseDatos.Get().RutaBase = fbd.SelectedPath;
+                    }
+                }
+            }
 
             try
             {
@@ -51,21 +65,35 @@ DataGridViewImageCellLayout.Zoom;
             CargarListaProductos();
         }
         public Pedido pedido { get; set; }
+        public int Pagina { get; set; }
+        private int LimitePagina { get; set; } = 20;
 
         #region Metodos Publicos
         public void CargarListaProductos(string filtro = "")
         {
             flowLayoutPanel1.Controls.Clear();
 
+            int index = LimitePagina * Pagina;
             List<Producto> productos = BaseDatos.Get().Productos;
-            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p => p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) || p.Tags.Any(t => t.ToLower().Contains(txtFiltro.Text.ToLower())) || p.CodigoInterno.ToString().Contains(txtFiltro.Text)).ToList();
+            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p =>
+            p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) ||
+            p.Tags.Any(t => t.ToLower().Contains(txtFiltro.Text.ToLower())) ||
+            p.CodigoInterno.ToString().Contains(txtFiltro.Text) ||
+            p.Variantes.Any(v => v.Nombre.ToLower().Contains(txtFiltro.Text.ToLower())) ||
+            p.Variantes.Any(t => t.Tags.Any(tag => tag.ToLower().Contains(txtFiltro.Text.ToLower()))) ||
+            p.Variantes.Any(t => t.CodigoInterno.ToString().Contains(txtFiltro.Text))
+        ).ToList();
+            lblPaginas.Text = $"({productos.Count() / LimitePagina})";
+            numPagina.Maximum = productos.Count() >= LimitePagina ? productos.Count() / LimitePagina : 1;
 
-            foreach (Producto producto in productos)
+            int cantidad = Math.Min(LimitePagina, productos.Count - index);
+            foreach (Producto producto in productos.GetRange(index, cantidad))
             {
                 Cartas card = new Cartas(producto);
                 card.AgregarClick += (s, e) =>
                 {
-                    AgregarProductoAlCarrito(producto);
+                    var carta = (Control)s;
+                    AgregarProductoAlCarrito(producto, carta);
                 };
                 card.EliminarClick += (s, e) =>
                 {
@@ -77,11 +105,38 @@ DataGridViewImageCellLayout.Zoom;
         }
         #endregion
         #region Metodos Privados
-        private void AgregarProductoAlCarrito(Producto producto)
+        private void AgregarProductoAlCarrito(Producto producto, Control carta)
         {
+            Producto productoSeleccionado = producto;
+            if(producto.Variantes.Count > 0)
+            {
+                frmAnadirVariante frmAgregarVariantes = new frmAnadirVariante(producto);
+
+                // Posición manual
+                frmAgregarVariantes.StartPosition = FormStartPosition.Manual;
+
+                // Obtener posición en pantalla de la carta
+                var locationOnScreen = carta.PointToScreen(Point.Empty);
+
+                // Ajustar posición (por ejemplo, al costado o centrado)
+                frmAgregarVariantes.Location = new Point(
+                    locationOnScreen.X + carta.Width / 2,
+                    locationOnScreen.Y + carta.Height / 2
+                );
+
+                DialogResult result = frmAgregarVariantes.ShowDialog(this);
+                if (result == DialogResult.OK)
+                {
+                    productoSeleccionado = producto.Variantes.First(v => v.Id == frmAgregarVariantes.ProductoSeleccionado);
+                }
+                else
+                {
+                    return;
+                }
+            }
             foreach (DataGridViewRow row in dgvPedido.Rows)
             {
-                if (row.Cells["Nombre"].Value?.ToString() == producto.Nombre)
+                if (row.Cells["Nombre"].Value?.ToString() == productoSeleccionado.Nombre)
                 {
                     int cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value);
                     row.Cells["Cantidad"].Value = cantidad + 1;
@@ -90,15 +145,15 @@ DataGridViewImageCellLayout.Zoom;
                 }
             }
 
-            string imagen = producto.RutasImagenes.Count > 0 ? producto.RutasImagenes[0] : "";
+            string imagen = productoSeleccionado.RutasImagenes.Count > 0 ? productoSeleccionado.RutasImagenes[0] : "";
 
             int index = dgvPedido.Rows.Add(
                 !string.IsNullOrWhiteSpace(imagen) ? Image.FromFile(imagen) : null,
-                producto.Nombre,
+                productoSeleccionado.Nombre,
                 1,
                 "Eliminar"
             );
-            dgvPedido.Rows[index].Tag = producto;
+            dgvPedido.Rows[index].Tag = productoSeleccionado;
             CalcularPrecio();
         }
         private void EliminarProducto(Producto producto)
@@ -151,24 +206,30 @@ DataGridViewImageCellLayout.Zoom;
                 }
             }
             pedido.Observaciones = txtObservaciones.Text;
-            BaseDatos.Get().GuardarPedido(pedido, BaseDatos.Get().RutaBase);
-
-
-            if (BaseDatos.Get().ConfiguracionEmpresa.GeneraTickets)
+            if(pedido.Productos.Count == 0)
             {
-                try
-                {
+                MessageBox.Show($"Debe seleccionar al menos un producto para realizar el pedido.");
+            }
+            else
+            {
+                BaseDatos.Get().GuardarPedido(pedido, BaseDatos.Get().RutaBase);
 
-                    TicketPrinter printer = new TicketPrinter(pedido);
-                    //printer.Imprimir();
-                    printer.Preview();
-                }
-                catch (Exception ex)
+
+                if (BaseDatos.Get().ConfiguracionEmpresa.GeneraTickets)
                 {
-                    MessageBox.Show($"Pedido numero [{pedido.Id}] cerrado. Error al intentar imprimir ticket. {ex.Message}");
+                    try
+                    {
+
+                        TicketPrinter printer = new TicketPrinter(pedido);
+                        //printer.Imprimir();
+                        printer.Preview();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Pedido numero [{pedido.Id}] cerrado. Error al intentar imprimir ticket. {ex.Message}");
+                    }
                 }
             }
-                
 
             pedido = new Pedido();
             lblPrecio.Text = "Precio:";
@@ -182,6 +243,7 @@ DataGridViewImageCellLayout.Zoom;
         }
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
+            numPagina.Value = 1;
             CargarListaProductos(((TextBox)sender).Text);
         }
         private void tagsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -198,11 +260,23 @@ DataGridViewImageCellLayout.Zoom;
         {
 
         }
-        #endregion
-
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             BaseDatos.Get().GuardarProductos(BaseDatos.Get().RutaBase);
         }
+
+        private void numPagina_ValueChanged(object sender, EventArgs e)
+        {
+            Pagina = (int)numPagina.Value == 0 ? 1 : (int)numPagina.Value - 1;
+            CargarListaProductos(txtFiltro.Text);
+        }
+
+        private void ayudaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAyuda frm = new frmAyuda();
+            frm.ShowDialog(this);
+        }
+        #endregion
+
     }
 }

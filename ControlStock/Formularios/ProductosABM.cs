@@ -26,7 +26,7 @@ namespace ControlStock
         public ProductosABM(Producto producto = null, bool _esVariante = false)
         {          
             InitializeComponent();
-            if (producto.Variantes != null && producto.Variantes.Count > 0)
+            if (producto?.Variantes != null && producto?.Variantes.Count > 0)
             {
                 dgvDependencias.Enabled = false;
                 txtPrecio.Enabled = false;
