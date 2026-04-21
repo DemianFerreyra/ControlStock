@@ -35,6 +35,10 @@ namespace ControlStock.Datos
             Variantes = $"Variantes: {producto.Variantes.Count}";
 
             string imagen = producto.RutasImagenes.Count > 0 ? producto.RutasImagenes[0] : "";
+            if (producto.RutasImagenes.Count > 0)
+                imagen = producto.RutasImagenes[0];
+            else if (producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0) != null)
+                imagen = producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0).RutasImagenes[0];
 
             if (!string.IsNullOrWhiteSpace(imagen) && File.Exists(imagen))
                 Imagen = Image.FromFile(imagen);

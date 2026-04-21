@@ -33,6 +33,27 @@ namespace ControlStock.Datos
         public Producto Padre { get; set; }
 
 
+        public Producto Clonar()
+        {
+            Producto copia = new Producto
+            {
+                Id = Id,
+                Nombre = Nombre,
+                Descripcion = Descripcion,
+                EsDigital = EsDigital,
+                RutaArchivo = RutaArchivo,
+                RutasImagenes = RutasImagenes?.ToList(),
+                Unidad = Unidad,
+                Precio = Precio,
+                Multiplicador = Multiplicador,
+                CodigoInterno = CodigoInterno,
+                Tags = Tags?.ToList(),
+                Dependencias = Dependencias?.ToList(),
+                Variantes = Variantes?.ToList()
+                //Padre = Padre
+            };
+            return copia;
+        }
         public Producto()
         {
             Id = 0;

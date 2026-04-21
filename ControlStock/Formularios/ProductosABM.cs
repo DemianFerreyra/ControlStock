@@ -1,4 +1,5 @@
 ﻿using ControlStock.Datos;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,10 +22,18 @@ namespace ControlStock
         Producto Producto { get; set; }
         private int indiceImagen { get; set; }
         private bool esVariante { get; set; }
+        private List<string> imagenes { get; set; }
 
         #region Inicializacion
         public ProductosABM(Producto producto = null, bool _esVariante = false)
-        {          
+        {
+            if(producto != null)
+            {
+                Producto copia = producto.Clonar();
+                producto = copia;
+            }
+
+
             InitializeComponent();
             if (producto?.Variantes != null && producto?.Variantes.Count > 0)
             {
@@ -75,9 +84,23 @@ namespace ControlStock
             txtTitulo.Text = Producto.Nombre;
             txtDescripcion.Text = Producto.Descripcion;
             txtRutaArchivo.Text = Producto.RutaArchivo;
-            if (Producto.RutasImagenes.Count > 0 && System.IO.File.Exists(Producto.RutasImagenes[0]))
+
+            imagenes = new List<string>();
+            //string imagen = "";
+            if (producto.RutasImagenes.Count > 0 && producto.Variantes.Count == 0)
             {
-                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[0]);
+                imagenes = producto.RutasImagenes.ToList();
+                //imagen = producto.RutasImagenes[0];
+            }
+            else if (producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0) != null)
+            {
+                imagenes = producto.Variantes.SelectMany(p => p.RutasImagenes).ToList();
+                //imagen = producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0).RutasImagenes[0];
+            }
+
+            if (imagenes.Count > 0 && System.IO.File.Exists(imagenes[0]))
+            {
+                pbImagen.Image = Image.FromFile(imagenes[0]);
             }
             txtPrecio.Text = Producto.Precio.ToString();
             txtMultiplicador.Text = Producto.Multiplicador.ToString();
@@ -91,7 +114,7 @@ namespace ControlStock
             if(Producto.Precio == 0) txtPrecio.Text = gasto.ToString("N2");
             lblGasto.Text = $"Gasto: {gasto.ToString("N2")}$";
             lblPrecioRecomendado.Text = $"Precio recomendado: {(gasto * Producto.Multiplicador).ToString("N2")}$";
-            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
+            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{imagenes.Count}";
         }
         #endregion
         #region Metodos privados
@@ -126,20 +149,15 @@ namespace ControlStock
                     foreach (string rutaOriginal in ofd.FileNames)
                     {
                         string rutaFinal = rutaOriginal;
+                        imagenes.Add(rutaFinal);
                         Producto.RutasImagenes.Add(rutaFinal);
                     }
-                    lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
+                    lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{imagenes.Count}";
                 }
             }
         }
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (esVariante)
-            {
-                this.DialogResult = DialogResult.OK;
-                this.Close();
-            }
-
             var culture = new CultureInfo("es-AR");
             Producto.Nombre = txtTitulo.Text;
             Producto.Descripcion = txtDescripcion.Text;
@@ -154,7 +172,7 @@ namespace ControlStock
 
 
             List<string> rutasNuevas = new List<string>();
-            foreach(string imagen in Producto.RutasImagenes)
+            foreach(string imagen in imagenes)
             {
                 string rutaFinal = imagen;
                 var config = BaseDatos.Get().ConfiguracionEmpresa;
@@ -192,8 +210,10 @@ namespace ControlStock
                 }
                 rutasNuevas.Add(rutaFinal);
             }
+            imagenes.Clear();
             Producto.RutasImagenes.Clear();
             Producto.RutasImagenes.AddRange(rutasNuevas);
+            imagenes.AddRange(rutasNuevas);
 
 
             foreach (DataGridViewRow fila in dgvDependencias.Rows)
@@ -225,6 +245,13 @@ namespace ControlStock
                 }
             }
 
+            if (esVariante)
+            {
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+                return;
+            }
+
             List<Producto> productos = BaseDatos.Get().Productos;
             Producto productoActual = productos.FirstOrDefault(p => p.Id == Producto.Id);
             if (productoActual != null)
@@ -241,11 +268,8 @@ namespace ControlStock
                 productos.Add(Producto);
             }
 
-                
-
-            
+                           
             BaseDatos.Get().GuardarProductos(BaseDatos.Get().RutaBase);
-
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
@@ -281,25 +305,38 @@ namespace ControlStock
         }
         private void btnSiguiente_Click(object sender, EventArgs e)
         {
-            if (indiceImagen + 1 >= 0 && Producto.RutasImagenes.Count > indiceImagen + 1)
+            if (indiceImagen + 1 >= 0 && imagenes.Count > indiceImagen + 1)
             {
                 indiceImagen++;
-                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+                pbImagen.Image = Image.FromFile(imagenes[indiceImagen]);
             }
         }
         private void btnAnterior_Click(object sender, EventArgs e)
         {
-            if (indiceImagen - 1 >= 0 && Producto.RutasImagenes.Count > indiceImagen - 1)
+            if (indiceImagen - 1 >= 0 && imagenes.Count > indiceImagen - 1)
             {
                 indiceImagen--;
-                pbImagen.Image = Image.FromFile(Producto.RutasImagenes[indiceImagen]);
+                pbImagen.Image = Image.FromFile(imagenes[indiceImagen]);
             }
         }
         private void btnBorrarImagenes_Click(object sender, EventArgs e)
         {
             pbImagen.Image = null;
             Producto.RutasImagenes.Clear();
-            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{Producto.RutasImagenes.Count}";
+            imagenes.Clear();
+
+            imagenes = new List<string>();
+            if (Producto.RutasImagenes.Count > 0 && Producto.Variantes.Count == 0)
+                imagenes = Producto.RutasImagenes.ToList();
+            else if (Producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0) != null)
+                imagenes = Producto.Variantes.SelectMany(p => p.RutasImagenes).ToList();
+
+            if (imagenes.Count > 0 && System.IO.File.Exists(imagenes[0]))
+            {
+                pbImagen.Image = Image.FromFile(imagenes[0]);
+            }
+
+            lblCantidadImagenes.Text = $"Imagenes:{Environment.NewLine}{imagenes.Count}";
         }
         private void btnAgregarVariante_Click(object sender, EventArgs e)
         {

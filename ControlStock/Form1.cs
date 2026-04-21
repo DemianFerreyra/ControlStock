@@ -83,8 +83,8 @@ DataGridViewImageCellLayout.Zoom;
             p.Variantes.Any(t => t.Tags.Any(tag => tag.ToLower().Contains(txtFiltro.Text.ToLower()))) ||
             p.Variantes.Any(t => t.CodigoInterno.ToString().Contains(txtFiltro.Text))
         ).ToList();
-            lblPaginas.Text = $"({productos.Count() / LimitePagina})";
-            numPagina.Maximum = productos.Count() >= LimitePagina ? productos.Count() / LimitePagina : 1;
+            lblPaginas.Text = $"({(int)Math.Ceiling(productos.Count() / (double)LimitePagina)})";
+            numPagina.Maximum = productos.Count() >= LimitePagina ? (int)Math.Ceiling(productos.Count() / (double)LimitePagina) : 1;
 
             int cantidad = Math.Min(LimitePagina, productos.Count - index);
             foreach (Producto producto in productos.GetRange(index, cantidad))
