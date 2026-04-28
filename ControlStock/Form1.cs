@@ -69,13 +69,13 @@ DataGridViewImageCellLayout.Zoom;
         private int LimitePagina { get; set; } = 20;
 
         #region Metodos Publicos
-        public void CargarListaProductos(string filtro = "")
+        public void CargarListaProductos()
         {
             flowLayoutPanel1.Controls.Clear();
 
             int index = LimitePagina * Pagina;
             List<Producto> productos = BaseDatos.Get().Productos;
-            if (!string.IsNullOrWhiteSpace(filtro)) productos = productos.Where(p =>
+            if (!string.IsNullOrWhiteSpace(txtFiltro.Text)) productos = productos.Where(p =>
             p.Nombre.ToLower().Contains(txtFiltro.Text.ToLower()) ||
             p.Tags.Any(t => t.ToLower().Contains(txtFiltro.Text.ToLower())) ||
             p.CodigoInterno.ToString().Contains(txtFiltro.Text) ||
@@ -179,7 +179,7 @@ DataGridViewImageCellLayout.Zoom;
         #region Metodos formulario
         private void dgvPedido_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvPedido.Columns[e.ColumnIndex].Name == "Quitar")
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvPedido.Columns[e.ColumnIndex].Name == "Quitar" && pedido.Productos.Count > 0)
             {
                 dgvPedido.Rows.RemoveAt(e.RowIndex);
                 CalcularPrecio();
@@ -229,7 +229,10 @@ DataGridViewImageCellLayout.Zoom;
                         MessageBox.Show($"Pedido numero [{pedido.Id}] cerrado. Error al intentar imprimir ticket. {ex.Message}");
                     }
                 }
+                else MessageBox.Show($"Pedido numero [{pedido.Id}] cerrado.");
             }
+
+
 
             pedido = new Pedido();
             lblPrecio.Text = "Precio:";
@@ -244,7 +247,7 @@ DataGridViewImageCellLayout.Zoom;
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             numPagina.Value = 1;
-            CargarListaProductos(((TextBox)sender).Text);
+            CargarListaProductos();
         }
         private void tagsToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -268,7 +271,7 @@ DataGridViewImageCellLayout.Zoom;
         private void numPagina_ValueChanged(object sender, EventArgs e)
         {
             Pagina = (int)numPagina.Value == 0 ? 1 : (int)numPagina.Value - 1;
-            CargarListaProductos(txtFiltro.Text);
+            CargarListaProductos();
         }
 
         private void ayudaToolStripMenuItem_Click(object sender, EventArgs e)

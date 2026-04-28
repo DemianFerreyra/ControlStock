@@ -29,18 +29,18 @@ namespace ControlStock
         {
             if(producto != null)
             {
-                Producto copia = producto.Clonar();
+                Producto copia = producto.Clonar(_esVariante);
                 producto = copia;
             }
 
 
             InitializeComponent();
-            if (producto?.Variantes != null && producto?.Variantes.Count > 0)
-            {
-                dgvDependencias.Enabled = false;
-                txtPrecio.Enabled = false;
-                txtMultiplicador.Enabled = false;
-            }
+            //if (producto?.Variantes != null && producto?.Variantes.Count > 0)
+            //{
+            //    dgvDependencias.Enabled = false;
+            //    txtPrecio.Enabled = false;
+            //    txtMultiplicador.Enabled = false;
+            //}
             if (_esVariante)
             {
                 esVariante = _esVariante;
@@ -87,14 +87,14 @@ namespace ControlStock
 
             imagenes = new List<string>();
             //string imagen = "";
-            if (producto.RutasImagenes.Count > 0 && producto.Variantes.Count == 0)
+            if (Producto.RutasImagenes?.Count > 0 && Producto.Variantes.Count == 0)
             {
-                imagenes = producto.RutasImagenes.ToList();
+                imagenes = Producto.RutasImagenes.ToList();
                 //imagen = producto.RutasImagenes[0];
             }
-            else if (producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0) != null)
+            else if (Producto.Variantes?.FirstOrDefault(p => p.RutasImagenes.Count > 0) != null)
             {
-                imagenes = producto.Variantes.SelectMany(p => p.RutasImagenes).ToList();
+                imagenes = Producto.Variantes.SelectMany(p => p.RutasImagenes).ToList();
                 //imagen = producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0).RutasImagenes[0];
             }
 

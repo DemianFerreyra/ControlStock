@@ -47,10 +47,6 @@
             this.chkListTags = new System.Windows.Forms.CheckedListBox();
             this.lblDependencias = new System.Windows.Forms.Label();
             this.dgvDependencias = new System.Windows.Forms.DataGridView();
-            this.Seleccionado = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UnidadDependencia = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnRuta = new System.Windows.Forms.Button();
             this.txtPrecio = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -62,12 +58,16 @@
             this.label5 = new System.Windows.Forms.Label();
             this.chkEsDirectorio = new System.Windows.Forms.CheckBox();
             this.dgvVariantes = new System.Windows.Forms.DataGridView();
-            this.label4 = new System.Windows.Forms.Label();
-            this.btnAgregarVariante = new System.Windows.Forms.Button();
             this.clNombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clVer = new System.Windows.Forms.DataGridViewButtonColumn();
             this.clBorrar = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.label4 = new System.Windows.Forms.Label();
+            this.btnAgregarVariante = new System.Windows.Forms.Button();
+            this.Seleccionado = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UnidadDependencia = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependencias)).BeginInit();
@@ -80,7 +80,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitulo.Location = new System.Drawing.Point(383, 21);
+            this.lblTitulo.Location = new System.Drawing.Point(378, 22);
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(43, 16);
             this.lblTitulo.TabIndex = 0;
@@ -169,20 +169,20 @@
             // 
             this.txtTitulo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtTitulo.Location = new System.Drawing.Point(382, 41);
+            this.txtTitulo.Location = new System.Drawing.Point(371, 41);
             this.txtTitulo.Multiline = true;
             this.txtTitulo.Name = "txtTitulo";
-            this.txtTitulo.Size = new System.Drawing.Size(383, 42);
+            this.txtTitulo.Size = new System.Drawing.Size(394, 42);
             this.txtTitulo.TabIndex = 2;
             // 
             // txtDescripcion
             // 
             this.txtDescripcion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtDescripcion.Location = new System.Drawing.Point(382, 114);
+            this.txtDescripcion.Location = new System.Drawing.Point(371, 114);
             this.txtDescripcion.Multiline = true;
             this.txtDescripcion.Name = "txtDescripcion";
-            this.txtDescripcion.Size = new System.Drawing.Size(383, 96);
+            this.txtDescripcion.Size = new System.Drawing.Size(394, 96);
             this.txtDescripcion.TabIndex = 4;
             // 
             // lblDescripcion
@@ -191,7 +191,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDescripcion.AutoSize = true;
             this.lblDescripcion.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDescripcion.Location = new System.Drawing.Point(383, 94);
+            this.lblDescripcion.Location = new System.Drawing.Point(378, 95);
             this.lblDescripcion.Name = "lblDescripcion";
             this.lblDescripcion.Size = new System.Drawing.Size(82, 16);
             this.lblDescripcion.TabIndex = 3;
@@ -199,12 +199,10 @@
             // 
             // txtRutaArchivo
             // 
-            this.txtRutaArchivo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtRutaArchivo.Enabled = false;
             this.txtRutaArchivo.Location = new System.Drawing.Point(14, 280);
             this.txtRutaArchivo.Name = "txtRutaArchivo";
-            this.txtRutaArchivo.Size = new System.Drawing.Size(322, 20);
+            this.txtRutaArchivo.Size = new System.Drawing.Size(250, 20);
             this.txtRutaArchivo.TabIndex = 6;
             // 
             // lblRutaArchivo
@@ -219,9 +217,8 @@
             // 
             // chkEsDigital
             // 
-            this.chkEsDigital.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chkEsDigital.AutoSize = true;
-            this.chkEsDigital.Location = new System.Drawing.Point(330, 259);
+            this.chkEsDigital.Location = new System.Drawing.Point(268, 259);
             this.chkEsDigital.Name = "chkEsDigital";
             this.chkEsDigital.Size = new System.Drawing.Size(68, 17);
             this.chkEsDigital.TabIndex = 7;
@@ -252,21 +249,19 @@
             // 
             // chkListTags
             // 
-            this.chkListTags.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkListTags.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.chkListTags.FormattingEnabled = true;
             this.chkListTags.Location = new System.Drawing.Point(14, 325);
             this.chkListTags.Name = "chkListTags";
-            this.chkListTags.Size = new System.Drawing.Size(383, 259);
+            this.chkListTags.Size = new System.Drawing.Size(322, 259);
             this.chkListTags.TabIndex = 10;
             // 
             // lblDependencias
             // 
-            this.lblDependencias.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDependencias.AutoSize = true;
             this.lblDependencias.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDependencias.Location = new System.Drawing.Point(420, 258);
+            this.lblDependencias.Location = new System.Drawing.Point(378, 259);
             this.lblDependencias.Name = "lblDependencias";
             this.lblDependencias.Size = new System.Drawing.Size(99, 16);
             this.lblDependencias.TabIndex = 11;
@@ -276,51 +271,27 @@
             // 
             this.dgvDependencias.AllowUserToAddRows = false;
             this.dgvDependencias.AllowUserToDeleteRows = false;
-            this.dgvDependencias.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvDependencias.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvDependencias.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDependencias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Seleccionado,
             this.Nombre,
             this.UnidadDependencia,
             this.Cantidad});
-            this.dgvDependencias.Location = new System.Drawing.Point(423, 280);
+            this.dgvDependencias.Location = new System.Drawing.Point(371, 280);
             this.dgvDependencias.Name = "dgvDependencias";
-            this.dgvDependencias.Size = new System.Drawing.Size(339, 138);
+            this.dgvDependencias.Size = new System.Drawing.Size(391, 138);
             this.dgvDependencias.TabIndex = 12;
             this.dgvDependencias.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDependencias_CellValueChanged);
             this.dgvDependencias.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDependencias_CurrentCellDirtyStateChanged);
             this.dgvDependencias.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvDependencias_DataError);
             this.dgvDependencias.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvDependencias_EditingControlShowing);
             // 
-            // Seleccionado
-            // 
-            this.Seleccionado.HeaderText = "";
-            this.Seleccionado.Name = "Seleccionado";
-            this.Seleccionado.Width = 50;
-            // 
-            // Nombre
-            // 
-            this.Nombre.HeaderText = "Nombre";
-            this.Nombre.Name = "Nombre";
-            this.Nombre.Width = 170;
-            // 
-            // UnidadDependencia
-            // 
-            this.UnidadDependencia.HeaderText = "Unidad";
-            this.UnidadDependencia.Name = "UnidadDependencia";
-            this.UnidadDependencia.Width = 80;
-            // 
-            // Cantidad
-            // 
-            this.Cantidad.HeaderText = "Cantidad";
-            this.Cantidad.Name = "Cantidad";
-            this.Cantidad.Width = 70;
-            // 
             // btnRuta
             // 
-            this.btnRuta.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnRuta.Enabled = false;
-            this.btnRuta.Location = new System.Drawing.Point(342, 279);
+            this.btnRuta.Location = new System.Drawing.Point(280, 278);
             this.btnRuta.Name = "btnRuta";
             this.btnRuta.Size = new System.Drawing.Size(56, 23);
             this.btnRuta.TabIndex = 13;
@@ -395,7 +366,7 @@
             // 
             this.txtCodigo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtCodigo.Location = new System.Drawing.Point(483, 220);
+            this.txtCodigo.Location = new System.Drawing.Point(478, 221);
             this.txtCodigo.Name = "txtCodigo";
             this.txtCodigo.Size = new System.Drawing.Size(240, 20);
             this.txtCodigo.TabIndex = 23;
@@ -407,7 +378,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(380, 221);
+            this.label5.Location = new System.Drawing.Point(375, 222);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(97, 16);
             this.label5.TabIndex = 22;
@@ -415,9 +386,8 @@
             // 
             // chkEsDirectorio
             // 
-            this.chkEsDirectorio.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chkEsDirectorio.AutoSize = true;
-            this.chkEsDirectorio.Location = new System.Drawing.Point(238, 258);
+            this.chkEsDirectorio.Location = new System.Drawing.Point(176, 258);
             this.chkEsDirectorio.Name = "chkEsDirectorio";
             this.chkEsDirectorio.Size = new System.Drawing.Size(86, 17);
             this.chkEsDirectorio.TabIndex = 24;
@@ -428,7 +398,8 @@
             // dgvVariantes
             // 
             this.dgvVariantes.AllowUserToAddRows = false;
-            this.dgvVariantes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.dgvVariantes.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvVariantes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVariantes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -436,33 +407,11 @@
             this.clPrecio,
             this.clVer,
             this.clBorrar});
-            this.dgvVariantes.Location = new System.Drawing.Point(423, 459);
+            this.dgvVariantes.Location = new System.Drawing.Point(371, 459);
             this.dgvVariantes.Name = "dgvVariantes";
-            this.dgvVariantes.Size = new System.Drawing.Size(339, 126);
+            this.dgvVariantes.Size = new System.Drawing.Size(391, 126);
             this.dgvVariantes.TabIndex = 26;
             this.dgvVariantes.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVariantes_CellContentClick);
-            // 
-            // label4
-            // 
-            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(420, 435);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(67, 16);
-            this.label4.TabIndex = 25;
-            this.label4.Text = "Variantes:";
-            // 
-            // btnAgregarVariante
-            // 
-            this.btnAgregarVariante.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAgregarVariante.Location = new System.Drawing.Point(648, 424);
-            this.btnAgregarVariante.Name = "btnAgregarVariante";
-            this.btnAgregarVariante.Size = new System.Drawing.Size(114, 31);
-            this.btnAgregarVariante.TabIndex = 27;
-            this.btnAgregarVariante.Text = "Agregar variante";
-            this.btnAgregarVariante.UseVisualStyleBackColor = true;
-            this.btnAgregarVariante.Click += new System.EventHandler(this.btnAgregarVariante_Click);
             // 
             // clNombre
             // 
@@ -488,6 +437,51 @@
             // 
             this.clBorrar.HeaderText = "Eliminar";
             this.clBorrar.Name = "clBorrar";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(378, 436);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(67, 16);
+            this.label4.TabIndex = 25;
+            this.label4.Text = "Variantes:";
+            // 
+            // btnAgregarVariante
+            // 
+            this.btnAgregarVariante.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnAgregarVariante.Location = new System.Drawing.Point(648, 424);
+            this.btnAgregarVariante.Name = "btnAgregarVariante";
+            this.btnAgregarVariante.Size = new System.Drawing.Size(114, 31);
+            this.btnAgregarVariante.TabIndex = 27;
+            this.btnAgregarVariante.Text = "Agregar variante";
+            this.btnAgregarVariante.UseVisualStyleBackColor = true;
+            this.btnAgregarVariante.Click += new System.EventHandler(this.btnAgregarVariante_Click);
+            // 
+            // Seleccionado
+            // 
+            this.Seleccionado.HeaderText = "";
+            this.Seleccionado.Name = "Seleccionado";
+            this.Seleccionado.Width = 30;
+            // 
+            // Nombre
+            // 
+            this.Nombre.HeaderText = "Nombre";
+            this.Nombre.Name = "Nombre";
+            this.Nombre.Width = 170;
+            // 
+            // UnidadDependencia
+            // 
+            this.UnidadDependencia.HeaderText = "Unidad";
+            this.UnidadDependencia.Name = "UnidadDependencia";
+            this.UnidadDependencia.Width = 80;
+            // 
+            // Cantidad
+            // 
+            this.Cantidad.HeaderText = "Cantidad";
+            this.Cantidad.Name = "Cantidad";
+            this.Cantidad.Width = 70;
             // 
             // ProductosABM
             // 
@@ -558,10 +552,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn Seleccionado;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
-        private System.Windows.Forms.DataGridViewComboBoxColumn UnidadDependencia;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
         private System.Windows.Forms.Button btnAnterior;
         private System.Windows.Forms.Button btnSiguiente;
         private System.Windows.Forms.Button btnBorrarImagenes;
@@ -574,5 +564,9 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn clPrecio;
         private System.Windows.Forms.DataGridViewButtonColumn clVer;
         private System.Windows.Forms.DataGridViewButtonColumn clBorrar;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Seleccionado;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
+        private System.Windows.Forms.DataGridViewComboBoxColumn UnidadDependencia;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
     }
 }

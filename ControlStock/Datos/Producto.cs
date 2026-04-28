@@ -33,7 +33,7 @@ namespace ControlStock.Datos
         public Producto Padre { get; set; }
 
 
-        public Producto Clonar()
+        public Producto Clonar(bool esVariante = false)
         {
             Producto copia = new Producto
             {
@@ -49,7 +49,7 @@ namespace ControlStock.Datos
                 CodigoInterno = CodigoInterno,
                 Tags = Tags?.ToList(),
                 Dependencias = Dependencias?.ToList(),
-                Variantes = Variantes?.ToList()
+                Variantes = esVariante == false ? Variantes?.ToList() : new List<Producto>()
                 //Padre = Padre
             };
             return copia;

@@ -29,7 +29,8 @@ namespace ControlStock
             //Asignacion de valores 
             txtTitulo.Text = Dependencia.Nombre;
             txtDescripcion.Text = Dependencia.Descripcion; 
-            if(Dependencia.RutaImagen != null && File.Exists(Dependencia.RutaImagen))
+            cmbUnidad.SelectedItem = Dependencia.Unidad;
+            if (Dependencia.RutaImagen != null && File.Exists(Dependencia.RutaImagen))
             {
                 pbImagen.Image = Image.FromFile(Dependencia.RutaImagen);
             }
