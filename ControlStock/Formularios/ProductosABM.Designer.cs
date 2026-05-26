@@ -47,6 +47,10 @@
             this.chkListTags = new System.Windows.Forms.CheckedListBox();
             this.lblDependencias = new System.Windows.Forms.Label();
             this.dgvDependencias = new System.Windows.Forms.DataGridView();
+            this.Seleccionado = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UnidadDependencia = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnRuta = new System.Windows.Forms.Button();
             this.txtPrecio = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -64,10 +68,8 @@
             this.clBorrar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.btnAgregarVariante = new System.Windows.Forms.Button();
-            this.Seleccionado = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UnidadDependencia = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblAviso = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependencias)).BeginInit();
@@ -254,7 +256,7 @@
             this.chkListTags.FormattingEnabled = true;
             this.chkListTags.Location = new System.Drawing.Point(14, 325);
             this.chkListTags.Name = "chkListTags";
-            this.chkListTags.Size = new System.Drawing.Size(322, 259);
+            this.chkListTags.Size = new System.Drawing.Size(322, 244);
             this.chkListTags.TabIndex = 10;
             // 
             // lblDependencias
@@ -287,6 +289,30 @@
             this.dgvDependencias.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDependencias_CurrentCellDirtyStateChanged);
             this.dgvDependencias.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvDependencias_DataError);
             this.dgvDependencias.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvDependencias_EditingControlShowing);
+            // 
+            // Seleccionado
+            // 
+            this.Seleccionado.HeaderText = "";
+            this.Seleccionado.Name = "Seleccionado";
+            this.Seleccionado.Width = 30;
+            // 
+            // Nombre
+            // 
+            this.Nombre.HeaderText = "Nombre";
+            this.Nombre.Name = "Nombre";
+            this.Nombre.Width = 170;
+            // 
+            // UnidadDependencia
+            // 
+            this.UnidadDependencia.HeaderText = "Unidad";
+            this.UnidadDependencia.Name = "UnidadDependencia";
+            this.UnidadDependencia.Width = 80;
+            // 
+            // Cantidad
+            // 
+            this.Cantidad.HeaderText = "Cantidad";
+            this.Cantidad.Name = "Cantidad";
+            this.Cantidad.Width = 70;
             // 
             // btnRuta
             // 
@@ -459,35 +485,34 @@
             this.btnAgregarVariante.UseVisualStyleBackColor = true;
             this.btnAgregarVariante.Click += new System.EventHandler(this.btnAgregarVariante_Click);
             // 
-            // Seleccionado
+            // lblAviso
             // 
-            this.Seleccionado.HeaderText = "";
-            this.Seleccionado.Name = "Seleccionado";
-            this.Seleccionado.Width = 30;
+            this.lblAviso.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblAviso.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAviso.Location = new System.Drawing.Point(15, 574);
+            this.lblAviso.Name = "lblAviso";
+            this.lblAviso.Size = new System.Drawing.Size(321, 35);
+            this.lblAviso.TabIndex = 28;
+            this.lblAviso.Text = "Aviso: ";
             // 
-            // Nombre
+            // button1
             // 
-            this.Nombre.HeaderText = "Nombre";
-            this.Nombre.Name = "Nombre";
-            this.Nombre.Width = 170;
-            // 
-            // UnidadDependencia
-            // 
-            this.UnidadDependencia.HeaderText = "Unidad";
-            this.UnidadDependencia.Name = "UnidadDependencia";
-            this.UnidadDependencia.Width = 80;
-            // 
-            // Cantidad
-            // 
-            this.Cantidad.HeaderText = "Cantidad";
-            this.Cantidad.Name = "Cantidad";
-            this.Cantidad.Width = 70;
+            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.button1.Location = new System.Drawing.Point(564, 619);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(103, 28);
+            this.button1.TabIndex = 29;
+            this.button1.Text = "Actualizar precios";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // ProductosABM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(774, 658);
+            this.Controls.Add(this.button1);
+            this.Controls.Add(this.lblAviso);
             this.Controls.Add(this.btnAgregarVariante);
             this.Controls.Add(this.dgvVariantes);
             this.Controls.Add(this.label4);
@@ -568,5 +593,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
         private System.Windows.Forms.DataGridViewComboBoxColumn UnidadDependencia;
         private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
+        private System.Windows.Forms.Label lblAviso;
+        private System.Windows.Forms.Button button1;
     }
 }

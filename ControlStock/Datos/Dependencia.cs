@@ -14,5 +14,6 @@ namespace ControlStock.Datos
         public decimal Precio { get; set; }
         public string RutaImagen { get; set; }
         public Unidad Unidad { get; set; }
+        public DateTime Fecha { get; set; } 
     }
 }

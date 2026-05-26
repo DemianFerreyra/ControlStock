@@ -59,6 +59,8 @@ namespace ControlStock
             Dependencia.Descripcion = txtDescripcion.Text;
             Dependencia.Precio = decimal.Parse(txtPrecio.Text);
             Dependencia.Unidad = (Unidad)cmbUnidad.SelectedItem;
+            Dependencia.Fecha = DateTime.Now;
+
 
             List<Dependencia> dependencias = BaseDatos.Get().Dependencias;
             Dependencia dependenciaActual = dependencias.FirstOrDefault(p => p.Id == Dependencia.Id);

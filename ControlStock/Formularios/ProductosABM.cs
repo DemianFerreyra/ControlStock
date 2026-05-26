@@ -70,6 +70,11 @@ namespace ControlStock
             foreach(Dependencia dependencia in dependencias)
             {
                 bool cargada = Producto.Dependencias.Any(d => d.Id == dependencia.Id);
+                if(cargada && Producto.Dependencias.First(d => d.Id == dependencia.Id).Fecha != DateTime.MinValue && dependencia.Fecha != DateTime.MinValue && Producto.Dependencias.First(d => d.Id == dependencia.Id).Fecha < dependencia.Fecha)
+                {
+                    lblAviso.Text += $"La dependencia {dependencia.Nombre} cambio de precio. Revisar {Environment.NewLine}";
+                }
+
 
                 int index = dgvDependencias.Rows.Add(
                 cargada,
@@ -165,7 +170,6 @@ namespace ControlStock
             Producto.EsDigital = chkEsDigital.Checked;
             Producto.Precio = decimal.Parse(txtPrecio.Text, NumberStyles.Any, culture);
             //Producto.Unidad = (Unidad)cmbUnidad.SelectedItem;
-            Producto.Precio = Decimal.Parse(txtPrecio.Text);
             Producto.Multiplicador = Decimal.Parse(txtMultiplicador.Text);
             Producto.CodigoInterno = Int32.Parse(txtCodigo.Text);
             Producto.Tags = chkListTags.CheckedItems.Cast<string>().ToList();
@@ -236,10 +240,14 @@ namespace ControlStock
 
                     if(!Producto.Dependencias.Any(d => d.Id == (int)fila.Tag))
                     {
+                        Dependencia dep = BaseDatos.Get().Dependencias.First(d => d.Id == (int)fila.Tag);
+
                         DependenciaUso dependencia = new DependenciaUso();
                         dependencia.Id = (int)fila.Tag;
                         dependencia.Unidad = (Unidad)fila.Cells["UnidadDependencia"].Value;
                         dependencia.Gasto = cantidad;
+                        dependencia.Fecha = DateTime.Now;
+                        dependencia.GastoPrecio = Unidades.CalcularGastoPorUnidad(dependencia.Unidad, dep.Unidad, dep.Precio, dependencia.Gasto);
                         Producto.Dependencias.Add(dependencia);
                     }
                 }
@@ -341,6 +349,7 @@ namespace ControlStock
         private void btnAgregarVariante_Click(object sender, EventArgs e)
         {
             Producto variante = new Producto();
+            variante.Id = Producto.Variantes?.Count > 0 ? Producto.Variantes.Max(v => v.Id + 1) : 1;
             variante.Dependencias = Producto.Dependencias;
             variante.Tags = Producto.Tags;
             variante.EsDigital = Producto.EsDigital;
@@ -383,6 +392,7 @@ namespace ControlStock
                 if (result == DialogResult.OK)
                 {
                     variante.Variantes = new List<Producto>();
+                    Producto.Variantes[Producto.Variantes.IndexOf(variante)] = frmVariante.Producto;
                     ActualizarVariantes();
                 }
             }
@@ -433,6 +443,8 @@ namespace ControlStock
         }      
         private void dgvDependencias_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            List<Dependencia> dependencias = BaseDatos.Get().Dependencias;
+
             var culture = new CultureInfo("es-AR");
             if (e.RowIndex < 0)
                 return;
@@ -458,6 +470,18 @@ namespace ControlStock
                 dependencia.Id = (int)dgvDependencias.Rows[e.RowIndex].Tag;
                 dependencia.Unidad = (Unidad)dgvDependencias.Rows[e.RowIndex].Cells["UnidadDependencia"].Value;
                 dependencia.Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value.ToString(), NumberStyles.Any, culture);
+                dependencia.Fecha = DateTime.Now;
+
+                Dependencia dep = dependencias.FirstOrDefault(d => d.Id == dependencia.Id);
+
+                decimal gastoNuevo = Unidades.CalcularGastoPorUnidad(
+                           dependencia.Unidad,
+                           dep.Unidad,
+                           dep.Precio,
+                           dependencia.Gasto
+                       );
+
+                dependencia.GastoPrecio = gastoNuevo;
                 if (valor)
                     Producto.Dependencias.Add(dependencia);
                 else
@@ -473,10 +497,26 @@ namespace ControlStock
             {
                 if (Producto.Dependencias.Any(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag))
                 {
-                    if(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value == null)
-                        Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = 0m;
+                    DependenciaUso dependencia = Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag);
+
+                    if (dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value == null)
+                    {
+                        dependencia.Gasto = 0m;
+                        dependencia.GastoPrecio = 0m;
+                    }
                     else
-                        Producto.Dependencias.FirstOrDefault(d => d.Id == (int)dgvDependencias.Rows[e.RowIndex].Tag).Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString(), NumberStyles.Any, culture);
+                    {
+                        Dependencia dep = dependencias.FirstOrDefault(d => d.Id == dependencia.Id);
+
+                        dependencia.Gasto = decimal.Parse(dgvDependencias.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString(), NumberStyles.Any, culture);
+                        decimal gastoNuevo = Unidades.CalcularGastoPorUnidad(
+                                   dependencia.Unidad,
+                                   dep.Unidad,
+                                   dep.Precio,
+                                   dependencia.Gasto
+                               );
+                        dependencia.GastoPrecio = gastoNuevo;
+                    }
                 }
             }
 
@@ -524,5 +564,34 @@ namespace ControlStock
         }
         #endregion
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Producto copia = Producto.Clonar(esVariante);
+
+            Producto.ActualizarPrecios(out string mensaje);
+            if (mensaje.Length > 0)
+            {
+                DialogResult resultado = MessageBox.Show($"{mensaje} Desea actualizarlos?", "Cambio de precios", MessageBoxButtons.YesNoCancel);
+                if(resultado == DialogResult.Yes)
+                {
+
+                    decimal gastoProducto = Producto.ObtenerGasto();
+                    //Producto.Precio = gastoProducto;
+                    if (Producto.Precio == 0) txtPrecio.Text = gastoProducto.ToString("N2");
+                    lblGasto.Text = $"Gasto: {gastoProducto.ToString("N2")}$";
+                    lblPrecioRecomendado.Text = $"Precio recomendado: {(gastoProducto * Producto.Multiplicador).ToString("N2")}$";
+                    txtPrecio.Text = Producto.Precio.ToString("N2");
+                    lblAviso.Text = "Aviso:";
+                    ActualizarVariantes();
+
+
+                    MessageBox.Show("Se actualizaron los precios correctamente");
+                }
+                else
+                {
+                    Producto = copia;
+                }
+            }
+        }
     }
 }
