@@ -31,8 +31,7 @@ namespace ControlStock.Datos
         public List<string> Tags { get; set; }
         public List<DependenciaUso> Dependencias { get; set; }
         public List<Producto> Variantes { get; set; }
-        [JsonIgnore]
-        public Producto Padre { get; set; }
+        public bool EsVariante { get; set; }
         [JsonIgnore]
         public string Mensaje { get; set; }
 
@@ -64,8 +63,8 @@ namespace ControlStock.Datos
     .ToList(),
                 Variantes = esVariante == false
     ? Variantes?.Select(v => v.Clonar(true)).ToList()
-    : new List<Producto>()
-                //Padre = Padre
+    : new List<Producto>(),
+                EsVariante = esVariante
             };
             return copia;
         }
@@ -83,6 +82,7 @@ namespace ControlStock.Datos
             Tags = new List<string>();
             Dependencias = new List<DependenciaUso>();
             Variantes = new List<Producto>();
+            EsVariante = false;
         }
         public decimal ObtenerGasto()
         {

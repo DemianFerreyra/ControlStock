@@ -70,5 +70,10 @@ namespace ControlStock.Formularios
                 CargarDependencias();
             }
         }
+
+        private void dgvDependencias_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

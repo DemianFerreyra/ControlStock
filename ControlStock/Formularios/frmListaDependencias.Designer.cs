@@ -58,6 +58,7 @@
             this.dgvDependencias.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvDependencias.Size = new System.Drawing.Size(491, 243);
             this.dgvDependencias.TabIndex = 4;
+            this.dgvDependencias.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDependencias_CellContentClick);
             // 
             // Imagen
             // 

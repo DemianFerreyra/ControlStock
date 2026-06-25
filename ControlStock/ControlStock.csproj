@@ -89,6 +89,7 @@
       <DependentUpon>Cartas.cs</DependentUpon>
     </Compile>
     <Compile Include="Datos\ConfiguracionEmpresa.cs" />
+    <Compile Include="Datos\Cupon.cs" />
     <Compile Include="Datos\Dependencia.cs" />
     <Compile Include="Datos\Pedido.cs" />
     <Compile Include="Datos\Producto.cs" />
@@ -117,6 +118,30 @@
     </Compile>
     <Compile Include="Formularios\frmConfiguracion.Designer.cs">
       <DependentUpon>frmConfiguracion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmCuponesABM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmCuponesABM.Designer.cs">
+      <DependentUpon>frmCuponesABM.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmCuponesPedido.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmCuponesPedido.Designer.cs">
+      <DependentUpon>frmCuponesPedido.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmCuponesPedidoABM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmCuponesPedidoABM.Designer.cs">
+      <DependentUpon>frmCuponesPedidoABM.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmListaCupones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmListaCupones.Designer.cs">
+      <DependentUpon>frmListaCupones.cs</DependentUpon>
     </Compile>
     <Compile Include="Formularios\frmRegistro.cs">
       <SubType>Form</SubType>
@@ -164,6 +189,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\frmConfiguracion.resx">
       <DependentUpon>frmConfiguracion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\frmCuponesABM.resx">
+      <DependentUpon>frmCuponesABM.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\frmCuponesPedido.resx">
+      <DependentUpon>frmCuponesPedido.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\frmCuponesPedidoABM.resx">
+      <DependentUpon>frmCuponesPedidoABM.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\frmListaCupones.resx">
+      <DependentUpon>frmListaCupones.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\frmRegistro.resx">
       <DependentUpon>frmRegistro.cs</DependentUpon>

@@ -50,7 +50,13 @@ namespace ControlStock
             UnidadDependencia.DataSource = Enum.GetValues(typeof(Unidad));
             UnidadDependencia.ValueType = typeof(Unidad);
             if (producto != null) Producto = producto;
-            else Producto = new Producto();
+            else
+            {
+                Producto = new Producto();
+                BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice++;
+                Producto.Id = BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice;
+                BaseDatos.Get().GuardarConfiguracion(BaseDatos.Get().RutaBase);
+            }
 
             txtPrecio.KeyPress += SoloNumeros_KeyPress;
             txtMultiplicador.KeyPress += SoloNumeros_KeyPress;
@@ -269,11 +275,11 @@ namespace ControlStock
             }
             else
             {
-                int nuevoId = productos.Any()
-        ? productos.Max(p => p.Id) + 1
-        : 1;
+                BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice++;
+                int nuevoId = BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice;
                 Producto.Id = nuevoId;
                 productos.Add(Producto);
+                BaseDatos.Get().GuardarConfiguracion(BaseDatos.Get().RutaBase);
             }
 
                            
@@ -349,7 +355,10 @@ namespace ControlStock
         private void btnAgregarVariante_Click(object sender, EventArgs e)
         {
             Producto variante = new Producto();
-            variante.Id = Producto.Variantes?.Count > 0 ? Producto.Variantes.Max(v => v.Id + 1) : 1;
+            BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice++;
+            variante.Id = BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice;
+            BaseDatos.Get().GuardarConfiguracion(BaseDatos.Get().RutaBase);
+
             variante.Dependencias = Producto.Dependencias;
             variante.Tags = Producto.Tags;
             variante.EsDigital = Producto.EsDigital;

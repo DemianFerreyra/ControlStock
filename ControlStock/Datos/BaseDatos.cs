@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Costify.Datos;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -18,6 +19,7 @@ namespace ControlStock.Datos
         public ConfiguracionEmpresa ConfiguracionEmpresa { get; set; }
         public List<Producto> Productos { get; set; }
         public List<Dependencia> Dependencias { get; set; }
+        public List<Cupon> Cupones {  get; set; }
         public List<string> Tags { get; set; }
         public string RutaBase { get; set; }
         
@@ -59,6 +61,10 @@ namespace ControlStock.Datos
                 if (!File.Exists(Path.Combine(ruta, "Tags.json")))
                 {
                     File.WriteAllText(Path.Combine(ruta, "Tags.json"), "");
+                }
+                if (!File.Exists(Path.Combine(ruta, "Cupones.json")))
+                {
+                    File.WriteAllText(Path.Combine(ruta, "Cupones.json"), "");
                 }
                 if (!Directory.Exists(Path.Combine(ruta, "Pedidos")))
                 {
@@ -141,6 +147,17 @@ namespace ControlStock.Datos
             }
             else throw new Exception(error);
         }
+        public void GuardarCupones(string ruta)
+        {
+            string error = ExistenRutas(ruta);
+            if (string.IsNullOrWhiteSpace(error))
+            {
+                string jsonCupones = JsonConvert.SerializeObject(Cupones);
+                string archivo = Path.Combine(ruta, "Cupones.json");
+                File.WriteAllText(archivo, jsonCupones);
+            }
+            else throw new Exception(error);
+        }
         public void LeerJson(string ruta)
         {
             string error = ExistenRutas(ruta);
@@ -165,6 +182,11 @@ namespace ControlStock.Datos
                 string jsonTags = File.ReadAllText(archivoTags);
                 Tags = JsonConvert.DeserializeObject<List<string>>(jsonTags);
                 if (Tags == null) Tags = new List<string>();
+
+                string archivoCupones = Path.Combine(ruta, "Cupones.json");
+                string jsonCupones = File.ReadAllText(archivoCupones);
+                Cupones = JsonConvert.DeserializeObject<List<Cupon>>(jsonCupones);
+                if (Cupones == null) Cupones = new List<Cupon>();
             }
             else throw new Exception(error);
         }
@@ -183,6 +205,9 @@ namespace ControlStock.Datos
 
                 if (!File.Exists(ruta + "\\Dependencias.json"))
                     error += $"El archivo de dependencias [{ruta + "\\Dependencias.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
+
+                if (!File.Exists(ruta + "\\Cupones.json"))
+                    error += $"El archivo de cupones [{ruta + "\\Cupones.json"}] no existe o no se tiene acceso. {Environment.NewLine}";
 
                 if (!File.Exists(ruta + "\\Tags.json"))
                     error += $"El archivo de tags [{ruta + "\\Tags.json"}] no existe o no se tiene acceso. {Environment.NewLine}";

@@ -12,5 +12,6 @@ namespace ControlStock.Datos
         public string Imagen { get; set; }
         public bool GeneraTickets { get; set; }
         public bool GuardaCopiaImagenes { get; set; }
+        public int UltimoIndice { get; set; }
     }
 }

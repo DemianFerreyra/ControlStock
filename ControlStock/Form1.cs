@@ -1,5 +1,7 @@
 ﻿using ControlStock.Datos;
 using ControlStock.Formularios;
+using Costify.Datos;
+using Costify.Formularios;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -140,12 +142,15 @@ DataGridViewImageCellLayout.Zoom;
                 {
                     int cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value);
                     row.Cells["Cantidad"].Value = cantidad + 1;
+                  
+                    pedido.Productos[productoSeleccionado.Id] = cantidad + 1;
                     CalcularPrecio();
                     return;
                 }
             }
 
             string imagen = productoSeleccionado.RutasImagenes.Count > 0 ? productoSeleccionado.RutasImagenes[0] : "";
+            string nombre = productoSeleccionado.EsVariante ? $"{producto.Nombre}-{productoSeleccionado.Nombre}" : $"{productoSeleccionado.Nombre}";
 
             int index = dgvPedido.Rows.Add(
                 !string.IsNullOrWhiteSpace(imagen) ? Image.FromFile(imagen) : null,
@@ -154,6 +159,7 @@ DataGridViewImageCellLayout.Zoom;
                 "Eliminar"
             );
             dgvPedido.Rows[index].Tag = productoSeleccionado;
+            pedido.Productos.Add(productoSeleccionado.Id, 1);
             CalcularPrecio();
         }
         private void EliminarProducto(Producto producto)
@@ -164,15 +170,44 @@ DataGridViewImageCellLayout.Zoom;
         private void CalcularPrecio()
         {
             pedido.Precio = 0;
+            pedido.DescuentosCupones.Clear();
+            List<Cupon> Cupones = BaseDatos.Get().Cupones;
             foreach (DataGridViewRow fila in dgvPedido.Rows)
             {
                 if(fila.Tag != null)
                 {
                     int cantidad = Int32.Parse(fila.Cells["Cantidad"].Value.ToString());
                     Producto prod = (Producto)fila.Tag;
+
+                    foreach(KeyValuePair<int, string> cuponAplicado in pedido.Cupones)
+                    {
+                        List<int> productosCuponActual = cuponAplicado.Value
+                           .Split(',')
+                           .Select(int.Parse)
+                           .ToList();
+
+                        if (productosCuponActual.Contains(prod.Id))
+                        {
+                            decimal descuento = 0;
+                            Cupon cupon = Cupones.First(c => c.Id == cuponAplicado.Key);
+
+                            if (!pedido.DescuentosCupones.ContainsKey(prod.Id))
+                            {
+                                pedido.DescuentosCupones.Add(prod.Id, 0);
+                            }
+                            if (cupon.Modo == Modo.Multiplicado)
+                                descuento = prod.Precio * cupon.Valor;
+                            else descuento = prod.Precio * (cupon.Valor / 100);
+
+                            pedido.Notas += $"Cupon aplicado: {cupon.Nombre} - {prod.Nombre} {Environment.NewLine} descuento: {descuento.ToString("N2")} {Environment.NewLine}$";
+                            pedido.DescuentosCupones[prod.Id] += descuento;
+                        }
+                    }
+                   
                     pedido.Precio += prod.Precio * cantidad;
                 }              
             }
+            lblPrecioCupones.Text = $"Precio c/ cupones: {(pedido.Precio - pedido.DescuentosCupones.Sum(d => d.Value)).ToString("N2")}";
             lblPrecio.Text = $"Precio: {pedido.Precio.ToString("N2")}";
         }
         #endregion
@@ -181,6 +216,7 @@ DataGridViewImageCellLayout.Zoom;
         {
             if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvPedido.Columns[e.ColumnIndex].Name == "Quitar" && pedido.Productos.Count > 0)
             {
+                pedido.Productos.Remove(((Producto)dgvPedido.Rows[e.RowIndex].Tag).Id);             
                 dgvPedido.Rows.RemoveAt(e.RowIndex);
                 CalcularPrecio();
             }
@@ -195,17 +231,44 @@ DataGridViewImageCellLayout.Zoom;
         }
         private void btnFinalizarPedido_Click(object sender, EventArgs e)
         {
-            foreach(DataGridViewRow fila in dgvPedido.Rows)
+            List<Producto> productos = BaseDatos.Get().Productos;
+            List<Cupon> cupones = BaseDatos.Get().Cupones;
+
+            foreach (KeyValuePair<int, int> producto in pedido.Productos) 
             {
-                if (fila.Tag != null)
+                Producto productoActual =
+       productos.FirstOrDefault(p => p.Id == producto.Key)
+       ??
+       productos.SelectMany(p => p.Variantes)
+                .FirstOrDefault(v => v.Id == producto.Key);
+
+
+                pedido.Notas += $"{productoActual.Nombre} ({productoActual.Precio.ToString("N2")}$) {Environment.NewLine}";
+                foreach (KeyValuePair<int, string> cupon in pedido.Cupones)
                 {
-                    int cantidad = Int32.Parse(fila.Cells["Cantidad"].Value.ToString());
-                    Producto prod = (Producto)fila.Tag;
-                    pedido.Productos.Add(prod.Id, cantidad);
-                    pedido.Precio += prod.Precio * cantidad;
+                    List<int> productosCuponActual = cupon.Value
+                           .Split(',')
+                           .Select(int.Parse)
+                           .ToList();
+
+                    Cupon cuponAplicado = cupones.First(c => c.Id == cupon.Key);
+                    if (productosCuponActual.Contains(productoActual.Id))
+                    {
+                        decimal descuento = 0;
+                        if (cuponAplicado.Modo == Modo.Multiplicado)
+                            descuento = productoActual.Precio * cuponAplicado.Valor;
+                        else descuento = productoActual.Precio * (cuponAplicado.Valor / 100);
+                  
+
+                        pedido.Notas += $"   {cuponAplicado.Nombre} (-{descuento.ToString("N2")}$){Environment.NewLine}";
+                    }
                 }
             }
-            pedido.Observaciones = txtObservaciones.Text;
+
+            pedido.Observaciones += txtObservaciones.Text + Environment.NewLine + Environment.NewLine + Environment.NewLine;
+            pedido.Observaciones += $@"Subtotal: {pedido.Precio.ToString("N2")}
+Descuentos: {pedido.DescuentosCupones.Sum(d => d.Value).ToString("N2")}
+Total: {(pedido.Precio - pedido.DescuentosCupones.Sum(d => d.Value)).ToString("N2")}";
             if(pedido.Productos.Count == 0)
             {
                 MessageBox.Show($"Debe seleccionar al menos un producto para realizar el pedido.");
@@ -281,5 +344,17 @@ DataGridViewImageCellLayout.Zoom;
         }
         #endregion
 
+        private void cuponesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListaCupones frmCupones = new frmListaCupones();
+            frmCupones.ShowDialog();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            frmCuponesPedido frmCupones = new frmCuponesPedido(pedido);
+            frmCupones.ShowDialog();
+            CalcularPrecio();
+        }
     }
 }

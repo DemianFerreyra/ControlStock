@@ -58,28 +58,22 @@ public class TicketPrinter
         e.Graphics.DrawString("--------------------------------", fontNormal, Brushes.Black, left, y);
         y += 20;
 
-
-        List<Producto> productos = BaseDatos.Get().Productos;
-        foreach (KeyValuePair<int, int> pedido in _pedido.Productos)
-        {
-            Producto producto = productos.FirstOrDefault(p => p.Id == pedido.Key);
-            if (producto != null)
-            {
-                string linea = $"{producto.Nombre}";
-                e.Graphics.DrawString(linea, fontNormal, Brushes.Black, left, y);
-                y += 18;
-
-                string detalle = $"{pedido.Value} x {producto.Precio:C} = {(pedido.Value * producto.Precio):C}";
-                e.Graphics.DrawString(detalle, fontNormal, Brushes.Black, left + 10, y);
-                y += 20;
-            }
-            
-        }
+        e.Graphics.DrawString(_pedido.Notas, fontTitulo, Brushes.Black, left, y);
+        y += 30;
 
         e.Graphics.DrawString("--------------------------------", fontNormal, Brushes.Black, left, y);
         y += 20;
 
-        e.Graphics.DrawString($"TOTAL: {_pedido.Precio:C}", fontTitulo, Brushes.Black, left, y);
+        e.Graphics.DrawString("Observaciones:", fontNormal, Brushes.Black, left, y);
+        y += 20;
+
+        e.Graphics.DrawString(_pedido.Observaciones, fontNormal, Brushes.Black, left, y);
+        y += 20;
+
+        e.Graphics.DrawString("--------------------------------", fontNormal, Brushes.Black, left, y);
+        y += 20;
+
+        e.Graphics.DrawString($"TOTAL: {_pedido.Precio}$", fontTitulo, Brushes.Black, left, y);
         y += 30;
 
         e.Graphics.DrawString("Gracias por su compra!", fontNormal, Brushes.Black, left, y);
