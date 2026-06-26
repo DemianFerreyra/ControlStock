@@ -31,7 +31,7 @@ namespace ControlStock
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.dATOSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.productosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -48,18 +48,18 @@ namespace ControlStock
             this.label1 = new System.Windows.Forms.Label();
             this.txtFiltro = new System.Windows.Forms.TextBox();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblPrecioCupones = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
             this.dgvPedido = new System.Windows.Forms.DataGridView();
-            this.Imagen = new System.Windows.Forms.DataGridViewImageColumn();
-            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Quitar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblPrecio = new System.Windows.Forms.Label();
             this.btnFinalizarPedido = new System.Windows.Forms.Button();
             this.txtObservaciones = new System.Windows.Forms.TextBox();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.lblPrecioCupones = new System.Windows.Forms.Label();
+            this.Imagen = new System.Windows.Forms.DataGridViewImageColumn();
+            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Quitar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -241,6 +241,18 @@ namespace ControlStock
             this.flowLayoutPanel1.Size = new System.Drawing.Size(824, 555);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
+            // lblPrecioCupones
+            // 
+            this.lblPrecioCupones.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblPrecioCupones.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPrecioCupones.Location = new System.Drawing.Point(13, 511);
+            this.lblPrecioCupones.Name = "lblPrecioCupones";
+            this.lblPrecioCupones.Size = new System.Drawing.Size(214, 35);
+            this.lblPrecioCupones.TabIndex = 6;
+            this.lblPrecioCupones.Text = "Precio cupones:";
+            this.lblPrecioCupones.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // button1
             // 
             this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -276,41 +288,12 @@ namespace ControlStock
             this.Quitar});
             this.dgvPedido.Location = new System.Drawing.Point(14, 17);
             this.dgvPedido.Name = "dgvPedido";
-            this.dgvPedido.ReadOnly = true;
             this.dgvPedido.RowTemplate.Height = 60;
             this.dgvPedido.Size = new System.Drawing.Size(378, 312);
             this.dgvPedido.TabIndex = 3;
             this.dgvPedido.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPedido_CellClick);
-            // 
-            // Imagen
-            // 
-            this.Imagen.HeaderText = "Imagen";
-            this.Imagen.Name = "Imagen";
-            this.Imagen.ReadOnly = true;
-            this.Imagen.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            // 
-            // Nombre
-            // 
-            this.Nombre.HeaderText = "Nombre";
-            this.Nombre.Name = "Nombre";
-            this.Nombre.ReadOnly = true;
-            // 
-            // Cantidad
-            // 
-            this.Cantidad.HeaderText = "Cantidad";
-            this.Cantidad.Name = "Cantidad";
-            this.Cantidad.ReadOnly = true;
-            this.Cantidad.Width = 70;
-            // 
-            // Quitar
-            // 
-            this.Quitar.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(10);
-            this.Quitar.DefaultCellStyle = dataGridViewCellStyle1;
-            this.Quitar.HeaderText = "Quitar";
-            this.Quitar.Name = "Quitar";
-            this.Quitar.ReadOnly = true;
+            this.dgvPedido.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPedido_CellValueChanged);
+            this.dgvPedido.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.dgvPedido_KeyPress);
             // 
             // lblPrecio
             // 
@@ -354,17 +337,32 @@ namespace ControlStock
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
             // 
-            // lblPrecioCupones
+            // Imagen
             // 
-            this.lblPrecioCupones.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblPrecioCupones.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrecioCupones.Location = new System.Drawing.Point(13, 511);
-            this.lblPrecioCupones.Name = "lblPrecioCupones";
-            this.lblPrecioCupones.Size = new System.Drawing.Size(214, 35);
-            this.lblPrecioCupones.TabIndex = 6;
-            this.lblPrecioCupones.Text = "Precio cupones:";
-            this.lblPrecioCupones.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.Imagen.HeaderText = "Imagen";
+            this.Imagen.Name = "Imagen";
+            this.Imagen.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // Nombre
+            // 
+            this.Nombre.HeaderText = "Nombre";
+            this.Nombre.Name = "Nombre";
+            this.Nombre.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            this.Cantidad.HeaderText = "Cantidad";
+            this.Cantidad.Name = "Cantidad";
+            this.Cantidad.Width = 70;
+            // 
+            // Quitar
+            // 
+            this.Quitar.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(10);
+            this.Quitar.DefaultCellStyle = dataGridViewCellStyle2;
+            this.Quitar.HeaderText = "Quitar";
+            this.Quitar.Name = "Quitar";
             // 
             // Form1
             // 
@@ -414,13 +412,13 @@ namespace ControlStock
         private Label lblPaginas;
         private Label label3;
         private ToolStripMenuItem ayudaToolStripMenuItem;
+        private ToolStripMenuItem cuponesToolStripMenuItem;
+        private Button button1;
+        private Label lblPrecioCupones;
         private DataGridViewImageColumn Imagen;
         private DataGridViewTextBoxColumn Nombre;
         private DataGridViewTextBoxColumn Cantidad;
         private DataGridViewButtonColumn Quitar;
-        private ToolStripMenuItem cuponesToolStripMenuItem;
-        private Button button1;
-        private Label lblPrecioCupones;
     }
 }
 

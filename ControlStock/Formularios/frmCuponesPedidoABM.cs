@@ -27,10 +27,16 @@ namespace Costify.Formularios
 
         private void frmCuponesPedidoABM_Load(object sender, EventArgs e)
         {
-            List<Producto> productos = BaseDatos.Get().Productos
+            Producto productoTodos = new Producto();
+            productoTodos.Id = -10;
+            productoTodos.Nombre = "Todos";
+
+            List<Producto> productos = new List<Producto>();
+            productos.Add(productoTodos);
+            productos.AddRange(BaseDatos.Get().Productos
     .SelectMany(p => new[] { p }.Concat(p.Variantes))
     .Where(p => Productos.Contains(p.Id))
-    .ToList();
+    .ToList());
 
 
             cmbProducto.DataSource = productos;

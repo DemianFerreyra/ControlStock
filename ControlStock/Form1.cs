@@ -199,8 +199,7 @@ DataGridViewImageCellLayout.Zoom;
                                 descuento = prod.Precio * cupon.Valor;
                             else descuento = prod.Precio * (cupon.Valor / 100);
 
-                            pedido.Notas += $"Cupon aplicado: {cupon.Nombre} - {prod.Nombre} {Environment.NewLine} descuento: {descuento.ToString("N2")} {Environment.NewLine}$";
-                            pedido.DescuentosCupones[prod.Id] += descuento;
+                            pedido.DescuentosCupones[prod.Id] += descuento * pedido.Productos[prod.Id];
                         }
                     }
                    
@@ -243,26 +242,41 @@ DataGridViewImageCellLayout.Zoom;
                 .FirstOrDefault(v => v.Id == producto.Key);
 
 
-                pedido.Notas += $"{productoActual.Nombre} ({productoActual.Precio.ToString("N2")}$) {Environment.NewLine}";
+                decimal subtotal = productoActual.Precio * producto.Value;
+                decimal descuento = 0;
+
+                pedido.Notas += $"{productoActual.Nombre}{Environment.NewLine}";
+                pedido.Notas += $"  {productoActual.Precio:N2}$ x {producto.Value} = {subtotal:N2}${Environment.NewLine}";
+
                 foreach (KeyValuePair<int, string> cupon in pedido.Cupones)
                 {
                     List<int> productosCuponActual = cupon.Value
-                           .Split(',')
-                           .Select(int.Parse)
-                           .ToList();
+                        .Split(',')
+                        .Select(int.Parse)
+                        .ToList();
+
+                    if (!productosCuponActual.Contains(productoActual.Id))
+                        continue;
 
                     Cupon cuponAplicado = cupones.First(c => c.Id == cupon.Key);
-                    if (productosCuponActual.Contains(productoActual.Id))
-                    {
-                        decimal descuento = 0;
-                        if (cuponAplicado.Modo == Modo.Multiplicado)
-                            descuento = productoActual.Precio * cuponAplicado.Valor;
-                        else descuento = productoActual.Precio * (cuponAplicado.Valor / 100);
-                  
 
-                        pedido.Notas += $"   {cuponAplicado.Nombre} (-{descuento.ToString("N2")}$){Environment.NewLine}";
-                    }
+                    decimal descuentoUnitario = cuponAplicado.Modo == Modo.Multiplicado
+                        ? productoActual.Precio * cuponAplicado.Valor
+                        : productoActual.Precio * (cuponAplicado.Valor / 100m);
+
+                    decimal descuentoTotal = descuentoUnitario * producto.Value;
+                    descuento += descuentoTotal;
+
+                    pedido.Notas +=
+                        $"  - {cuponAplicado.Nombre}: -{descuentoUnitario:N2}$ x {producto.Value} = -{descuentoTotal:N2}${Environment.NewLine}";
                 }
+
+                if (descuento > 0)
+                {
+                    pedido.Notas += $"  Total producto: {(subtotal - descuento):N2}${Environment.NewLine}";
+                }
+
+                pedido.Notas += Environment.NewLine;
             }
 
             pedido.Observaciones += txtObservaciones.Text + Environment.NewLine + Environment.NewLine + Environment.NewLine;
@@ -299,6 +313,7 @@ Total: {(pedido.Precio - pedido.DescuentosCupones.Sum(d => d.Value)).ToString("N
 
             pedido = new Pedido();
             lblPrecio.Text = "Precio:";
+            lblPrecioCupones.Text = "Precio c/ cupones:";
             txtObservaciones.Clear();
             dgvPedido.Rows.Clear();
         }
@@ -355,6 +370,25 @@ Total: {(pedido.Precio - pedido.DescuentosCupones.Sum(d => d.Value)).ToString("N
             frmCuponesPedido frmCupones = new frmCuponesPedido(pedido);
             frmCupones.ShowDialog();
             CalcularPrecio();
+        }
+
+        private void dgvPedido_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if(e.ColumnIndex == 2 && e.RowIndex != -1)
+            {
+                Producto producto = (Producto)dgvPedido.Rows[e.RowIndex].Tag;
+                int cantidad = Convert.ToInt32(dgvPedido.Rows[e.RowIndex].Cells[2].Value);
+                pedido.Productos[producto.Id] = cantidad;
+                CalcularPrecio();
+            }
+        }
+
+        private void dgvPedido_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
         }
     }
 }

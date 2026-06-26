@@ -64,27 +64,41 @@ namespace Costify.Formularios
                 int idProducto = frmCuponesPedidoABM.ProductoSeleccionado;
                 int idCupon = frmCuponesPedidoABM.CuponSeleccionado;
 
-                if (Pedido.Cupones.TryGetValue(idCupon, out string productosAplicados))
+                if(idProducto == -10)
                 {
-                    List<int> productos = productosAplicados
-                        .Split(',')
-                        .Select(int.Parse)
-                        .ToList();
-
-                    if (productos.Contains(idProducto))
-                    {
-                        MessageBox.Show("Este cupón ya está aplicado a ese producto.");
-                        return;
+                    if (Pedido.Cupones.TryGetValue(idCupon, out string productosAplicados)){
+                        Pedido.Cupones[idCupon] = string.Join(",", Pedido.Productos.Select(p => p.Key));
                     }
-
-                    productos.Add(idProducto);
-
-                    Pedido.Cupones[idCupon] = string.Join(",", productos);
+                    else
+                    {
+                        Pedido.Cupones.Add(idCupon, string.Join(",", Pedido.Productos.Select(p => p.Key)));
+                    }
                 }
                 else
                 {
-                    Pedido.Cupones.Add(idCupon, idProducto.ToString());
+                    if (Pedido.Cupones.TryGetValue(idCupon, out string productosAplicados))
+                    {
+                        List<int> productos = productosAplicados
+                            .Split(',')
+                            .Select(int.Parse)
+                            .ToList();
+
+                        if (productos.Contains(idProducto))
+                        {
+                            MessageBox.Show("Este cupón ya está aplicado a ese producto.");
+                            return;
+                        }
+
+                        productos.Add(idProducto);
+
+                        Pedido.Cupones[idCupon] = string.Join(",", productos);
+                    }
+                    else
+                    {
+                        Pedido.Cupones.Add(idCupon, idProducto.ToString());
+                    }
                 }
+                
                 CargarCupones();
             }
         }
