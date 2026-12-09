@@ -138,9 +138,23 @@ namespace ControlStock
                     variante.Nombre,
                     variante.Precio,
                     "Ver producto",
-                    "Eliminar"
+                    "Eliminar",
+                    "Duplicar"
                     );
                 dgvVariantes.Rows[index].Tag = variante.Id;
+            }
+
+            if (Producto.RutasImagenes?.Count > 0 && Producto.Variantes.Count == 0)
+            {
+                imagenes = Producto.RutasImagenes.ToList();
+                indiceImagen = 0;
+                //imagen = producto.RutasImagenes[0];
+            }
+            else if (Producto.Variantes?.FirstOrDefault(p => p.RutasImagenes.Count > 0) != null)
+            {
+                imagenes = Producto.Variantes.SelectMany(p => p.RutasImagenes).ToList();
+                indiceImagen = 0;
+                //imagen = producto.Variantes.FirstOrDefault(p => p.RutasImagenes.Count > 0).RutasImagenes[0];
             }
         }
         #endregion
@@ -392,7 +406,13 @@ namespace ControlStock
                     ActualizarVariantes();
                     return;
                 }
-              
+                if (dgvVariantes.Columns[e.ColumnIndex].Name == "clDuplicar")
+                {
+                    variante = variante.Clonar();
+                    BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice++;
+                    variante.Id = BaseDatos.Get().ConfiguracionEmpresa.UltimoIndice;
+                    Producto.Variantes.Add(variante);
+                }
 
 
                 variante.Variantes = Producto.Variantes.Where(v => v.Id != id).ToList();

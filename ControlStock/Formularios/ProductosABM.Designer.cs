@@ -62,14 +62,15 @@
             this.label5 = new System.Windows.Forms.Label();
             this.chkEsDirectorio = new System.Windows.Forms.CheckBox();
             this.dgvVariantes = new System.Windows.Forms.DataGridView();
-            this.clNombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.clPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.clVer = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.clBorrar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.btnAgregarVariante = new System.Windows.Forms.Button();
             this.lblAviso = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
+            this.clNombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clVer = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.clBorrar = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.clDuplicar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDependencias)).BeginInit();
@@ -432,37 +433,13 @@
             this.clNombre,
             this.clPrecio,
             this.clVer,
-            this.clBorrar});
+            this.clBorrar,
+            this.clDuplicar});
             this.dgvVariantes.Location = new System.Drawing.Point(371, 459);
             this.dgvVariantes.Name = "dgvVariantes";
             this.dgvVariantes.Size = new System.Drawing.Size(391, 126);
             this.dgvVariantes.TabIndex = 26;
             this.dgvVariantes.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVariantes_CellContentClick);
-            // 
-            // clNombre
-            // 
-            this.clNombre.HeaderText = "Nombre";
-            this.clNombre.Name = "clNombre";
-            this.clNombre.ReadOnly = true;
-            this.clNombre.Width = 150;
-            // 
-            // clPrecio
-            // 
-            this.clPrecio.HeaderText = "Precio";
-            this.clPrecio.Name = "clPrecio";
-            this.clPrecio.ReadOnly = true;
-            this.clPrecio.Width = 80;
-            // 
-            // clVer
-            // 
-            this.clVer.HeaderText = "Ver";
-            this.clVer.Name = "clVer";
-            this.clVer.ReadOnly = true;
-            // 
-            // clBorrar
-            // 
-            this.clBorrar.HeaderText = "Eliminar";
-            this.clBorrar.Name = "clBorrar";
             // 
             // label4
             // 
@@ -505,6 +482,36 @@
             this.button1.Text = "Actualizar precios";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // clNombre
+            // 
+            this.clNombre.HeaderText = "Nombre";
+            this.clNombre.Name = "clNombre";
+            this.clNombre.ReadOnly = true;
+            this.clNombre.Width = 150;
+            // 
+            // clPrecio
+            // 
+            this.clPrecio.HeaderText = "Precio";
+            this.clPrecio.Name = "clPrecio";
+            this.clPrecio.ReadOnly = true;
+            this.clPrecio.Width = 80;
+            // 
+            // clVer
+            // 
+            this.clVer.HeaderText = "Ver";
+            this.clVer.Name = "clVer";
+            this.clVer.ReadOnly = true;
+            // 
+            // clBorrar
+            // 
+            this.clBorrar.HeaderText = "Eliminar";
+            this.clBorrar.Name = "clBorrar";
+            // 
+            // clDuplicar
+            // 
+            this.clDuplicar.HeaderText = "Duplicar";
+            this.clDuplicar.Name = "clDuplicar";
             // 
             // ProductosABM
             // 
@@ -585,15 +592,16 @@
         private System.Windows.Forms.DataGridView dgvVariantes;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button btnAgregarVariante;
-        private System.Windows.Forms.DataGridViewTextBoxColumn clNombre;
-        private System.Windows.Forms.DataGridViewTextBoxColumn clPrecio;
-        private System.Windows.Forms.DataGridViewButtonColumn clVer;
-        private System.Windows.Forms.DataGridViewButtonColumn clBorrar;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Seleccionado;
         private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
         private System.Windows.Forms.DataGridViewComboBoxColumn UnidadDependencia;
         private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
         private System.Windows.Forms.Label lblAviso;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clNombre;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clPrecio;
+        private System.Windows.Forms.DataGridViewButtonColumn clVer;
+        private System.Windows.Forms.DataGridViewButtonColumn clBorrar;
+        private System.Windows.Forms.DataGridViewButtonColumn clDuplicar;
     }
 }
